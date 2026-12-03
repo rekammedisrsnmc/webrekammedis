@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* SEMUA CSS SAMA PERSIS SEPERTI SEBELUMNYA, TIDAK ADA YANG BERUBAH */
         :root {
             --primary-blue: #1355b6;
             --bg-light: #f4f7fb;
@@ -197,12 +196,22 @@
                             <label for="ruangan">Ruangan <span style="color:red">*</span></label>
                             <select id="ruangan" name="ruangan" required>
                                 <option value="">-- Pilih Ruangan --</option>
-                                <option value="Poli Penyakit Dalam">Poli Penyakit Dalam</option>
-                                <option value="Poli Bedah">Poli Bedah</option>
-                                <option value="Poli Anak">Poli Anak</option>
-                                <option value="Ruang Rawat Inap Melati">Ruang Rawat Inap Melati</option>
-                                <option value="Ruang Rawat Inap Mawar">Ruang Rawat Inap Mawar</option>
-                                <option value="IGD">IGD</option>
+                                <option value="Mawadah 3">Mawadah 3</option>
+                                <option value="Rahmah 3">Rahmah 3</option>
+                                <option value="Mawadah 4">Mawadah 4</option>
+                                <option value="Rahmah 4">Rahmah 4</option>
+                                <option value="IBS">IBS</option>
+                                <option value="VK">VK</option>
+                                <option value="ICU">ICU</option>
+                                <option value="HCU">HCU</option>
+                                <option value="Isolasi ICU">Isolasi ICU</option>
+                                <option value="Rahmah 2 Isolasi">Rahmah 2 Isolasi</option>
+                                <option value="Perinatologi">Perinatologi</option>
+                                <option value="PICU">PICU</option>
+                                <option value="NICU">NICU</option>
+                                <option value="Sakinah 3">Sakinah 3</option>
+                                <option value="INTERMEDIATE">INTERMEDIATE</option>
+                                <option value="SAKINAH 4">SAKINAH 4</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -221,29 +230,54 @@
                             <label for="dpjp">DPJP <span style="color:red">*</span></label>
                             <select id="dpjp" name="dpjp" required>
                                 <option value="">-- Pilih Dokter (DPJP) --</option>
-                                <option value="dr. Andi Pratama, Sp.PD">dr. Andi Pratama, Sp.PD</option>
-                                <option value="dr. Budi Santoso, Sp.B">dr. Budi Santoso, Sp.B</option>
-                                <option value="dr. Citra Dewi, Sp.A">dr. Citra Dewi, Sp.A</option>
-                                <option value="dr. Dian Kurniawan, Sp.JP">dr. Dian Kurniawan, Sp.JP</option>
+                                <option value="dr. ADHYATMA, Sp.M">dr. ADHYATMA, Sp.M</option>
+                                <option value="dr. ADITYA RACHMAN, Sp.OG">dr. ADITYA RACHMAN, Sp.OG</option>
+                                <option value="dr. ARIS KURNIAWAN, SP.OT">dr. ARIS KURNIAWAN, SP.OT</option>
+                                <option value="dr. DIN ALFINA, M.Sc.,Sp.A">dr. DIN ALFINA, M.Sc.,Sp.A</option>
+                                <option value="dr. DWI BUDHI SUSANTO, Sp.OT">dr. DWI BUDHI SUSANTO, Sp.OT</option>
+                                <option value="dr. FITRIA PUSPITARINI, Sp.THT">dr. FITRIA PUSPITARINI, Sp.THT</option>
+                                <option value="dr. HERMANTO, Sp.N">dr. HERMANTO, Sp.N</option>
+                                <option value="dr. LEO WIJAYA TANGKILISAN, SP.B">dr. LEO WIJAYA TANGKILISAN, SP.B</option>
+                                <option value="dr. MUHAMMAD HIDAYAT, Sp.A">dr. MUHAMMAD HIDAYAT, Sp.A</option>
+                                <option value="dr. MUKHAMAD ARIF MUNANDAR, Sp.BA">dr. MUKHAMAD ARIF MUNANDAR, Sp.BA</option>
+                                <option value="dr. NANI WIDORINI, Sp.PD">dr. NANI WIDORINI, Sp.PD</option>
+                                <option value="dr. NINDRA OKTRAS VIANATA NURSETIYO, Sp.THT BKL">dr. NINDRA OKTRAS VIANATA NURSETIYO, Sp.THT BKL</option>
+                                <option value="dr. NIRWAN FATHUR RAHMAN, Sp,PD">dr. NIRWAN FATHUR RAHMAN, Sp,PD</option>
+                                <option value="dr. PURWA RIANA ISNAYA, Sp. KJ">dr. PURWA RIANA ISNAYA, Sp. KJ</option>
+                                <option value="dr. PURWA SANTOSA, Sp.OG">dr. PURWA SANTOSA, Sp.OG</option>
+                                <option value="dr. RACHMAD AJI SAKSANA, Sp.PD">dr. RACHMAD AJI SAKSANA, Sp.PD</option>
+                                <option value="dr. SATRYA YUDHA DWI PUTRANTO, Sp.JP">dr. SATRYA YUDHA DWI PUTRANTO, Sp.JP</option>
+                                <option value="dr. YANNY OCTAVIA SALLY RIDE, Sp.P">dr. YANNY OCTAVIA SALLY RIDE, Sp.P</option>
+                                <option value="dr. EGGY JITA PRADANA, Sp.B.,FICS.,AIFO-K.,C.MMED">dr. EGGY JITA PRADANA, Sp.B.,FICS.,AIFO-K.,C.MMED</option>
+                                <option value="dr. HENGKI S PERMANA PUTRA, Sp.PD">dr. HENGKI S PERMANA PUTRA, Sp.PD</option>
+                                <option value="dr. ROIS HASYIM, SP.AN-TI">dr. ROIS HASYIM, SP.AN-TI</option>
+                                <option value="dr. PRASETYO TRI KUNCORO, Sp.S">dr. PRASETYO TRI KUNCORO, Sp.S</option>
+                                <option value="dr. NADILA ANINDITA, M.Med.Sc., Sp.A">dr. NADILA ANINDITA, M.Med.Sc., Sp.A</option>
+                                <option value="dr. FERRY GUNAWAN, Sp.OG">dr. FERRY GUNAWAN, Sp.OG</option>
+                                <option value="dr. SANIA NADIANISA MARUTO, Sp.M">dr. SANIA NADIANISA MARUTO, Sp.M</option>
+                                <option value="dr. NOEGROHO HARBANI, M.Sc.,Sp.S">dr. NOEGROHO HARBANI, M.Sc.,Sp.S</option>
+                                <option value="dr. FAISHAL HANIF, Sp,N">dr. FAISHAL HANIF, Sp,N</option>
+                                <option value="dr. CORAEGA GENA ERNESTINE, M.Med.Sc.,Sp.A">dr. CORAEGA GENA ERNESTINE, M.Med.Sc.,Sp.A</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="petugasReview">Petugas Review <span style="color:red">*</span></label>
                             <select id="petugasReview" name="petugasReview" required>
                                 <option value="">-- Pilih Petugas --</option>
-                                <option value="Petugas A (Rina)">Petugas A (Rina)</option>
-                                <option value="Petugas B (Dewi)">Petugas B (Dewi)</option>
+                                <option value="Yoga Dwi Aditya, A.Md.RMIK">Yoga Dwi Aditya, A.Md.RMIK</option>
+                                <option value="Fatimatuzzahroh, A.Md.Kes">Fatimatuzzahroh, A.Md.Kes</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="statusBerkas">Status Berkas <span style="color:red">*</span></label>
                             <select id="statusBerkas" name="statusBerkas" required>
                                 <option value="">-- Pilih Status --</option>
-                                <option value="Lengkap">Lengkap</option>
-                                <option value="Belum Lengkap">Belum Lengkap</option>
-                                <option value="PR Ruangan">PR Ruangan</option>
-                                <option value="PR Poli">PR Poli</option>
+                                <option value="PR RUANGAN">PR RUANGAN</option>
+                                <option value="PR POLI">PR POLI</option>
                                 <option value="PR IGD">PR IGD</option>
+                                <option value="PR IBS">PR IBS</option>
+                                <option value="LENGKAP">LENGKAP</option>
+                                <option value="TIDAK PERLU SETOR">TIDAK PERLU SETOR</option>
                             </select>
                         </div>
                         <div class="form-group full-width">
@@ -392,16 +426,26 @@
                     </div>
                 </div>
 
+                <!-- KELENGKAPAN BERKAS (DIPISAH SATU-SATU) -->
                 <div class="sum-item" style="background: #e6f0fa; border-color: #cce0ff;">
                     <div class="sum-label" style="color: var(--primary-blue);">Kelengkapan Berkas</div>
                     <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 5px;">
-                        <span>Lengkap</span> <strong id="statBerkasLengkap">0</strong>
+                        <span>LENGKAP</span> <strong id="statBerkasLengkap">0</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
-                        <span>Belum Lengkap</span> <strong id="statBerkasBelum">0</strong>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
+                        <span>TIDAK PERLU SETOR</span> <strong id="statBerkasTdkPerlu">0</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
-                        <span>PR Ruangan/Poli/IGD</span> <strong id="statBerkasPR">0</strong>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
+                        <span>PR RUANGAN</span> <strong id="statBerkasPRRuang">0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
+                        <span>PR POLI</span> <strong id="statBerkasPRPoli">0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
+                        <span>PR IGD</span> <strong id="statBerkasPRIGD">0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
+                        <span>PR IBS</span> <strong id="statBerkasPRIBS">0</strong>
                     </div>
                 </div>
             </div>
@@ -483,7 +527,6 @@
     <script>
         // ==========================================
         // KONFIGURASI API GITHUB -> APPS SCRIPT
-        // GANTI URL DI BAWAH DENGAN URL WEB APP APPS SCRIPT KAMU!
         // ==========================================
         const API_URL = "https://script.google.com/macros/s/AKfycbwEII39tBXOEGLCHIhxfCEw5K9y_3j9Ioz3LcuB5iOmdFo0HrMI6bbEziR6XBJ-2Net2A/exec"; 
 
@@ -515,14 +558,10 @@
             setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
         }
 
-        // ==========================================
-        // FUNGSI LOAD DATA (FETCH API)
-        // ==========================================
         function loadData() {
             const tbody = document.getElementById('tbodyEkspedisi');
             tbody.innerHTML = '<tr><td colspan="20" style="text-align: center; color: #888; padding: 20px;">Memuat data dari server...</td></tr>';
 
-            // Panggil API GET
             fetch(`${API_URL}?action=getData`)
                 .then(response => response.json())
                 .then(data => {
@@ -541,9 +580,6 @@
                 });
         }
 
-        // ==========================================
-        // FUNGSI SUBMIT DATA (FETCH API)
-        // ==========================================
         function submitData(event) {
             event.preventDefault(); 
 
@@ -577,7 +613,6 @@
                 tanggalSetor: new Date().toISOString().split('T')[0] 
             };
 
-            // Kirim data via POST. Gunakan text/plain untuk bypass CORS preflight.
             const payload = {
                 action: "simpanData",
                 formData: formData
@@ -586,7 +621,7 @@
             fetch(API_URL, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "text/plain;charset=utf-8", // PENTING: Gunakan text/plain untuk GAS
+                    "Content-Type": "text/plain;charset=utf-8", 
                 },
                 body: JSON.stringify(payload)
             })
@@ -598,7 +633,7 @@
                     document.getElementById('formEkspedisi').reset();
                     document.getElementById('tanggalPulang').value = new Date().toISOString().split('T')[0];
                     toggleKeterangan('ic'); toggleKeterangan('ekg');
-                    loadData(); // Refresh data
+                    loadData(); 
                 } else {
                     showAlert('<i class="fa-solid fa-exclamation-circle"></i> ' + data.message, 'error');
                 }
@@ -609,9 +644,6 @@
             });
         }
 
-        // ==========================================
-        // FUNGSI LAINNYA (TIDAK BERUBAH)
-        // ==========================================
         function resetButton() {
             const btn = document.getElementById('btnSubmit');
             const spinner = document.getElementById('spinner');
@@ -650,11 +682,20 @@
             applyFilter();
         }
 
+        // ==========================================
+        // FUNGSI STATISTIK (SUDAH DIPISAH PER STATUS)
+        // ==========================================
         function hitungStatistikDariData(data) {
             let total = data.length;
             let icL = 0, icTL = 0, ekgL = 0, ekgTL = 0;
             let kronL = 0, kronTL = 0, tihL = 0, tihTL = 0, apsL = 0, apsTL = 0;
-            let berkasLengkap = 0, berkasBelum = 0, berkasPR = 0;
+            
+            let berkasLengkap = 0;
+            let berkasTdkPerlu = 0;
+            let berkasPRRuang = 0;
+            let berkasPRPoli = 0;
+            let berkasPRIGD = 0;
+            let berkasPRIBS = 0;
 
             data.forEach(item => {
                 if(item.revIc === 'L') icL++; else if(item.revIc === 'TL') icTL++;
@@ -663,9 +704,13 @@
                 if(item.revTihOp === 'L') tihL++; else if(item.revTihOp === 'TL') tihTL++;
                 if(item.revAps === 'L') apsL++; else if(item.revAps === 'TL') apsTL++;
 
-                if(item.status === 'Lengkap') berkasLengkap++;
-                else if(item.status === 'Belum Lengkap') berkasBelum++;
-                else if(item.status.startsWith('PR')) berkasPR++;
+                // Hitung Status Berkas satu per satu
+                if(item.status === 'LENGKAP') berkasLengkap++;
+                else if(item.status === 'TIDAK PERLU SETOR') berkasTdkPerlu++;
+                else if(item.status === 'PR RUANGAN') berkasPRRuang++;
+                else if(item.status === 'PR POLI') berkasPRPoli++;
+                else if(item.status === 'PR IGD') berkasPRIGD++;
+                else if(item.status === 'PR IBS') berkasPRIBS++;
             });
 
             document.getElementById('statTotalPasien').innerText = total;
@@ -681,8 +726,11 @@
             document.getElementById('statApsTL').innerText = apsTL;
             
             document.getElementById('statBerkasLengkap').innerText = berkasLengkap;
-            document.getElementById('statBerkasBelum').innerText = berkasBelum;
-            document.getElementById('statBerkasPR').innerText = berkasPR;
+            document.getElementById('statBerkasTdkPerlu').innerText = berkasTdkPerlu;
+            document.getElementById('statBerkasPRRuang').innerText = berkasPRRuang;
+            document.getElementById('statBerkasPRPoli').innerText = berkasPRPoli;
+            document.getElementById('statBerkasPRIGD').innerText = berkasPRIGD;
+            document.getElementById('statBerkasPRIBS').innerText = berkasPRIBS;
         }
 
         function formatReviewCell(status, keterangan) {
