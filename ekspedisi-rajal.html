@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekspedisi Rawat Jalan - Rekam Medis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #1355b6; --bg-light: #f4f7fb; --text-main: #333333;
+            --text-muted: #888888; --white: #ffffff; --border-color: #e0e0e0;
+            --green: #28a745; --red: #dc3545; --orange: #fd7e14;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); padding: 20px 30px; display: flex; justify-content: center; }
+        .container { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .page-title h1 { font-size: 22px; color: #222; }
+        .page-title p { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
+        .btn-back { background: var(--white); border: 1px solid var(--border-color); padding: 10px 15px; border-radius: 8px; cursor: pointer; color: var(--text-main); font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .btn-back:hover { background: #eef0f4; }
+        
+        /* Form Styles */
+        .card { background: var(--white); border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
+        .card-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eef0f4; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 13px; font-weight: 500; color: #555; }
+        .form-group input, .form-group select { padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; outline: none; transition: 0.3s; background-color: #fafbfc; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary-blue); background-color: var(--white); box-shadow: 0 0 0 3px rgba(19, 85, 182, 0.1); }
+        
+        /* Tombol Submit Pendek */
+        .btn-submit { background: var(--primary-blue); color: var(--white); border: none; padding: 12px 25px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 25px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; width: auto; }
+        .btn-submit:hover { background: #0e4394; }
+
+        /* Table Styles */
+        .table-header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        /* overflow-y: visible penting agar dropdown bisa keluar dari tabel */
+        .table-responsive { overflow-x: auto; overflow-y: visible; border: 1px solid #eef0f4; border-radius: 8px; padding-bottom: 5px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; min-width: 100%; }
+        th { background-color: #f8fafc; color: #555; font-weight: 600; text-align: center; padding: 10px; border-bottom: 1px solid var(--border-color); border-right: 1px solid #eef0f4; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eef0f4; border-right: 1px solid #eef0f4; color: #444; vertical-align: middle; text-align: center; }
+        td.text-left { text-align: left; }
+        tbody tr:hover { background-color: #fafbfc; }
+        
+        .badge { padding: 4px 8px; border-radius: 20px; font-size: 10px; font-weight: 600; display: inline-block; }
+        .badge-green { background: #e6f8ec; color: var(--green); }
+        .badge-red { background: #fce8e8; color: var(--red); }
+        .badge-orange { background: #fff3e0; color: var(--orange); }
+
+        /* Dropdown Aksi */
+        .action-dropdown { position: relative; display: inline-block; }
+        .btn-action { background: #eef0f4; border: 1px solid #ccc; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; color: #333; display: flex; align-items: center; gap: 5px; transition: 0.2s; }
+        .btn-action:hover { background: #e2e6ea; }
+        
+        .dropdown-content { 
+            display: none; 
+            position: absolute; 
+            left: 0; 
+            background-color: #fff; 
+            min-width: 160px; 
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.15); 
+            z-index: 1000; 
+            border-radius: 6px; 
+            border: 1px solid #eee; 
+            overflow: hidden; 
+        }
+        
+        /* Default: Muncul ke bawah */
+        .dropdown-content.bottom {
+            top: 100%;
+            margin-top: 4px;
+        }
+        /* Jika baris di bawah: Muncul ke atas */
+        .dropdown-content.top {
+            bottom: 100%;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-content.show { display: block; }
+        .dropdown-content a { color: #333; padding: 10px 15px; text-decoration: none; display: block; font-size: 12px; text-align: left; }
+        .dropdown-content a:hover { background-color: #f1f1f1; }
+
+        /* Notification */
+        .alert { padding: 15px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; display: none; }
+        .alert-success { background: #e6f8ec; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #fce8e8; color: #721c24; border: 1px solid #f5c6cb; }
+        .spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .pagination-info { text-align: right; font-size: 12px; color: #666; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Ekspedisi Rawat Jalan</h1>
+                <p>Pengiriman dan penerimaan berkas pasien rawat jalan</p>
+            </div>
+            <a href="dashboard.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard</a>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <!-- FORM INPUT -->
+        <div class="card">
+            <div class="card-title"><i class="fa-solid fa-file-medical"></i> Formulir Setor Berkas Ralan</div>
+            <form id="formRalan" onsubmit="submitData(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="noRm">No. Rekam Medis <span style="color:red">*</span></label>
+                        <input type="text" id="noRm" name="noRm" placeholder="Contoh: RM-00123" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="namaPasien">Nama Pasien <span style="color:red">*</span></label>
+                        <input type="text" id="namaPasien" name="namaPasien" placeholder="Nama lengkap pasien" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ruangan">Ruangan / Poli <span style="color:red">*</span></label>
+                        <select id="ruangan" name="ruangan" required>
+                            <option value="">-- Pilih Ruangan --</option>
+                            <option value="Mawadah 3">Mawadah 3</option>
+                            <option value="Rahmah 3">Rahmah 3</option>
+                            <option value="Mawadah 4">Mawadah 4</option>
+                            <option value="Rahmah 4">Rahmah 4</option>
+                            <option value="IBS">IBS</option>
+                            <option value="VK">VK</option>
+                            <option value="ICU">ICU</option>
+                            <option value="HCU">HCU</option>
+                            <option value="Isolasi ICU">Isolasi ICU</option>
+                            <option value="Rahmah 2 Isolasi">Rahmah 2 Isolasi</option>
+                            <option value="Perinatologi">Perinatologi</option>
+                            <option value="PICU">PICU</option>
+                            <option value="NICU">NICU</option>
+                            <option value="Sakinah 3">Sakinah 3</option>
+                            <option value="INTERMEDIATE">INTERMEDIATE</option>
+                            <option value="SAKINAH 4">SAKINAH 4</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="statusBerkas">Status Berkas <span style="color:red">*</span></label>
+                        <select id="statusBerkas" name="statusBerkas" required>
+                            <option value="">-- Pilih Status --</option>
+                            <option value="Rawat Jalan">Rawat Jalan</option>
+                            <option value="Katarak">Katarak</option>
+                            <option value="Pterygium">Pterygium</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggalSelesai">Tanggal Selesai Dilayani <span style="color:red">*</span></label>
+                        <input type="date" id="tanggalSelesai" name="tanggalSelesai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggalSetor">Tanggal Setor</label>
+                        <input type="date" id="tanggalSetor" name="tanggalSetor" readonly style="background-color: #eef0f4; cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label for="petugasSetor">Petugas yang Menyetorkan <span style="color:red">*</span></label>
+                        <input type="text" id="petugasSetor" name="petugasSetor" placeholder="Ketik nama petugas..." required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="btnSubmit">
+                    <div class="spinner" id="spinner"></div>
+                    <i class="fa-solid fa-paper-plane" id="iconSubmit"></i> 
+                    <span id="textSubmit">Setor Berkas</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- TABEL RIWAYAT & AKSI -->
+        <div class="card">
+            <div class="table-header-actions">
+                <div class="card-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                    <i class="fa-solid fa-list"></i> Daftar Berkas Rawat Jalan
+                </div>
+                <div style="font-size: 13px; font-weight: 600; color: #555;">
+                    <label>Tampilkan: </label>
+                    <select id="limitData" onchange="applyFilter()" style="padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                        <option value="10">10 Data</option>
+                        <option value="50">50 Data</option>
+                        <option value="all">Semua Data</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aksi</th>
+                            <th>No</th>
+                            <th>No. RM</th>
+                            <th>Nama Pasien</th>
+                            <th>Ruangan</th>
+                            <th>Status Berkas</th>
+                            <th>Tgl Selesai Dilayani</th>
+                            <th>Tgl Setor</th>
+                            <th>Petugas Setor</th>
+                            <th>Petugas Penerima</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyRalan">
+                        <tr><td colspan="11" style="text-align: center; color: #888; padding: 20px;">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-info" id="paginationInfo">Memuat data...</div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbypxpZQ92NkKMrDNDJGu1AMf1FO0fR97sQw2GyZedrOYjX0khn2-Zn8VT18c_hJynVN-w/exec"; 
+        let allDataRalan = []; 
+
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById('tanggalSelesai').value = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggalSetor').value = new Date().toISOString().split('T')[0];
+            loadData(); 
+
+            window.onclick = function(event) {
+                if (!event.target.matches('.btn-action') && !event.target.matches('.fa-caret-down')) {
+                    var dropdowns = document.getElementsByClassName("dropdown-content");
+                    for (var i = 0; i < dropdowns.length; i++) {
+                        var openDropdown = dropdowns[i];
+                        if (openDropdown.classList.contains('show')) {
+                            openDropdown.classList.remove('show');
+                        }
+                    }
+                }
+            }
+        });
+
+        // FUNGSI DIPERBARUI: Deteksi Posisi
+        function toggleDropdown(id, btnElement) {
+            var dropdown = document.getElementById(id);
+            
+            // Tutup semua dropdown lain
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].id !== id) dropdowns[i].classList.remove('show');
+            }
+
+            // Toggle class show
+            let isShowing = dropdown.classList.contains("show");
+            
+            if (!isShowing) {
+                // Deteksi apakah tombol ada di 2 baris paling bawah tabel
+                let rect = btnElement.getBoundingClientRect();
+                let windowHeight = window.innerHeight;
+                
+                // Jika jarak tombol ke bawah layar kurang dari 200px, munculkan ke atas
+                if ((windowHeight - rect.bottom) < 200) {
+                    dropdown.classList.remove("bottom");
+                    dropdown.classList.add("top");
+                } else {
+                    dropdown.classList.remove("top");
+                    dropdown.classList.add("bottom");
+                }
+                dropdown.classList.add("show");
+            } else {
+                dropdown.classList.remove("show");
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.className = `alert alert-${type}`;
+            alertBox.innerHTML = message;
+            alertBox.style.display = 'block';
+            setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
+        }
+
+        function loadData() {
+            const tbody = document.getElementById('tbodyRalan');
+            tbody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: #888; padding: 20px;">Memuat data...</td></tr>';
+
+            fetch(`${API_URL}?action=getDataRalan`)
+                .then(response => response.json())
+                .then(data => {
+                    if(data && data.error) {
+                        showAlert("Error: " + data.error, "error");
+                        return;
+                    }
+                    allDataRalan = data || []; 
+                    applyFilter(); 
+                })
+                .catch(error => {
+                    tbody.innerHTML = `<tr><td colspan="11" style="text-align: center; color: red; padding: 20px;">Gagal koneksi: ${error.message}</td></tr>`;
+                });
+        }
+
+        function submitData(event) {
+            event.preventDefault(); 
+            const btn = document.getElementById('btnSubmit');
+            const spinner = document.getElementById('spinner');
+            const icon = document.getElementById('iconSubmit');
+            const text = document.getElementById('textSubmit');
+            
+            btn.disabled = true; spinner.style.display = 'block'; icon.style.display = 'none'; text.innerText = 'Menyimpan...';
+
+            const formData = {
+                noRm: document.getElementById('noRm').value,
+                namaPasien: document.getElementById('namaPasien').value,
+                ruangan: document.getElementById('ruangan').value,
+                statusBerkas: document.getElementById('statusBerkas').value,
+                tanggalSelesai: document.getElementById('tanggalSelesai').value,
+                tanggalSetor: document.getElementById('tanggalSetor').value,
+                petugasSetor: document.getElementById('petugasSetor').value
+            };
+
+            fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "simpanDataRalan", formData: formData })
+            })
+            .then(response => response.json())
+            .then(data => {
+                resetButton();
+                if(data.status === "success") {
+                    showAlert('<i class="fa-solid fa-check-circle"></i> ' + data.message, 'success');
+                    document.getElementById('formRalan').reset();
+                    document.getElementById('tanggalSelesai').value = new Date().toISOString().split('T')[0];
+                    document.getElementById('tanggalSetor').value = new Date().toISOString().split('T')[0];
+                    loadData(); 
+                } else {
+                    showAlert('<i class="fa-solid fa-exclamation-circle"></i> ' + data.message, 'error');
+                }
+            })
+            .catch(error => {
+                resetButton();
+                showAlert('<i class="fa-solid fa-exclamation-circle"></i> Error koneksi: ' + error.message, 'error');
+            });
+        }
+
+        function terimaBerkas(noRm, tanggalSetor) {
+            if (!confirm(`Apakah Anda yakin ingin menerima berkas pasien No RM: ${noRm}?`)) return;
+
+            fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "terimaBerkas", noRm: noRm, tanggalSetor: tanggalSetor })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === "success") {
+                    showAlert('<i class="fa-solid fa-check-circle"></i> Berkas berhasil diterima!', 'success');
+                    loadData(); 
+                } else {
+                    showAlert('<i class="fa-solid fa-exclamation-circle"></i> ' + data.message, 'error');
+                }
+            })
+            .catch(error => showAlert('Gagal koneksi: ' + error.message, 'error'));
+        }
+
+        function resetButton() {
+            document.getElementById('btnSubmit').disabled = false; 
+            document.getElementById('spinner').style.display = 'none'; 
+            document.getElementById('iconSubmit').style.display = 'block'; 
+            document.getElementById('textSubmit').innerText = 'Setor Berkas';
+        }
+
+        function applyFilter() {
+            const limit = document.getElementById('limitData').value;
+            let displayedData = allDataRalan;
+            
+            if (limit !== 'all') {
+                displayedData = allDataRalan.slice(0, parseInt(limit));
+            }
+
+            renderTable(displayedData);
+
+            const infoText = document.getElementById('paginationInfo');
+            infoText.innerText = `Menampilkan ${displayedData.length} dari total ${allDataRalan.length} data.`;
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('tbodyRalan');
+            tbody.innerHTML = ''; 
+
+            if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: #888; padding: 20px;">Belum ada data ekspedisi Ralan.</td></tr>';
+                return;
+            }
+
+            data.forEach((item, index) => {
+                let badgeClass = item.statusTerima === 'DITERIMA' ? 'badge-green' : 'badge-orange';
+                let statusText = item.statusTerima === 'DITERIMA' ? 'DITERIMA' : 'MENUNGGU';
+                
+                let actionHtml = '-';
+                if (item.statusTerima !== 'DITERIMA') {
+                    let dropId = `drop-${item.noRm}-${item.tglSetor}`;
+                    
+                    // Tambahkan 'this' pada onclick untuk mengirim referensi tombol yang diklik
+                    actionHtml = `
+                        <div class="action-dropdown">
+                            <button class="btn-action" onclick="toggleDropdown('${dropId}', this)">Aksi <i class="fa-solid fa-caret-down"></i></button>
+                            <div class="dropdown-content" id="${dropId}">
+                                <a href="#" onclick="terimaBerkas('${item.noRm}', '${item.tglSetor}')"><i class="fa-solid fa-check text-green"></i> Diterima / Review</a>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    actionHtml = `<span style="font-size: 11px; color: #888;">${item.waktuTerima}</span>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${actionHtml}</td>
+                    <td>${index + 1}</td>
+                    <td><strong>${item.noRm}</strong></td>
+                    <td class="text-left">${item.nama}</td>
+                    <td class="text-left">${item.ruangan}</td>
+                    <td>${item.statusBerkas}</td>
+                    <td>${item.tglSelesai}</td>
+                    <td>${item.tglSetor}</td>
+                    <td class="text-left">${item.petugasSetor}</td>
+                    <td class="text-left">${item.petugasPenerima !== '-' ? item.petugasPenerima : '-'}</td>
+                    <td><span class="badge ${badgeClass}">${statusText}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+</html>
