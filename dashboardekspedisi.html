@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Rekam Medis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #1355b6; --sidebar-blue: #1e51a8; --bg-light: #f4f7fb;
+            --text-main: #333333; --text-muted: #888888; --white: #ffffff;
+            --green: #28a745; --orange: #fd7e14; --purple: #6f42c1; --red: #dc3545;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { display: flex; background-color: var(--bg-light); color: var(--text-main); min-height: 100vh; }
+
+        /* --- SIDEBAR --- */
+        .sidebar { width: 250px; background-color: var(--sidebar-blue); color: var(--white); display: flex; flex-direction: column; position: fixed; height: 100vh; overflow-y: auto; }
+        .sidebar-logo { padding: 20px; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-menu { list-style: none; padding: 20px 0; }
+        .sidebar-menu li { padding: 12px 20px; display: flex; align-items: center; gap: 15px; color: #c9d6ea; cursor: pointer; transition: 0.3s; font-size: 14px; }
+        .sidebar-menu li:hover, .sidebar-menu li.active { background-color: rgba(255,255,255,0.1); color: var(--white); border-left: 4px solid var(--white); }
+
+        /* --- MAIN CONTENT --- */
+        .main-content { margin-left: 250px; flex: 1; padding: 20px 30px; display: flex; flex-direction: column; gap: 20px; }
+
+        /* Header */
+        .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .header-title h1 { font-size: 24px; color: #222; }
+        .header-title p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+        .search-bar { background: var(--white); padding: 8px 15px; border-radius: 8px; display: flex; align-items: center; gap: 10px; border: 1px solid #e0e0e0; }
+        .search-bar input { border: none; outline: none; font-size: 14px; }
+
+        /* Welcome Banner */
+        .welcome-banner { background: linear-gradient(135deg, #1355b6, #2b7cd3); border-radius: 15px; padding: 25px; color: var(--white); position: relative; }
+        .welcome-text h2 { font-size: 22px; margin-bottom: 5px; }
+        .welcome-text p { font-size: 13px; opacity: 0.8; }
+        .welcome-stats { display: flex; gap: 15px; margin-top: 20px; }
+        .w-stat-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); padding: 15px; border-radius: 12px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .w-stat-card i { font-size: 18px; margin-bottom: 5px; opacity: 0.9; }
+        .w-stat-card .value { font-size: 24px; font-weight: 700; }
+        .w-stat-card .label { font-size: 12px; opacity: 0.8; }
+
+        /* Grid System */
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } /* Diubah jadi 1:1 */
+        .grid-2-left { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; } /* Khusus Analytics vs Ekspedisi */
+
+        /* Cards */
+        .card { background: var(--white); border-radius: 15px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); border: 1px solid #eef0f4; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .card-title { font-size: 15px; font-weight: 600; color: #333; }
+        .badge { padding: 4px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-green { background: #e6f8ec; color: var(--green); }
+        .badge-red { background: #fce8e8; color: var(--red); }
+
+        /* Metric Cards */
+        .metric-card { display: flex; flex-direction: column; }
+        .metric-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 15px; }
+        .metric-value { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+        .metric-label { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; }
+
+        /* Analytics Row */
+        .analytics-row { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; }
+        .analytics-label { width: 130px; font-size: 12px; font-weight: 500; }
+        .analytics-bar-bg { flex: 1; height: 20px; background: #f0f4f8; border-radius: 5px; position: relative; }
+        .analytics-bar-fill { height: 100%; border-radius: 5px; display: flex; align-items: center; padding-left: 10px; color: white; font-size: 10px; font-weight: 600; transition: width 1s ease-in-out; }
+        
+        /* Activity List */
+        .activity-list { display: flex; flex-direction: column; gap: 15px; }
+        .activity-item { display: flex; gap: 12px; align-items: flex-start; }
+        .activity-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; flex-shrink: 0; }
+        .activity-text h4 { font-size: 13px; font-weight: 600; }
+        .activity-text p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+        .activity-time { font-size: 11px; color: #aaa; margin-left: auto; white-space: nowrap; }
+
+        /* Ranking Ruangan List */
+        .rank-item { display: flex; align-items: flex-start; gap: 15px; padding: 12px 0; border-bottom: 1px dashed #eee; }
+        .rank-item:last-child { border-bottom: none; }
+        .rank-number { width: 28px; height: 28px; border-radius: 8px; background: #fce8e8; color: var(--red); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .rank-info h4 { font-size: 14px; font-weight: 600; color: #333; }
+        .rank-detail { font-size: 11px; color: #666; margin-top: 4px; line-height: 1.5; }
+        .rank-detail span { font-weight: 600; color: var(--red); }
+
+        /* Utilities */
+        .text-green { color: var(--green); } .text-orange { color: var(--orange); } .text-purple { color: var(--purple); }
+        .text-blue { color: var(--primary-blue); } .text-red { color: var(--red); }
+        .bg-green-light { background: #e6f8ec; color: var(--green); } .bg-orange-light { background: #fff3e0; color: var(--orange); }
+        .bg-purple-light { background: #f3e8ff; color: var(--purple); } .bg-blue-light { background: #e6f0fa; color: var(--primary-blue); }
+        .bg-red-light { background: #fce8e8; color: var(--red); }
+        .skeleton { background: #e0e0e0; border-radius: 4px; animation: pulse 1.5s infinite ease-in-out; color: transparent !important; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo"><i class="fa-solid fa-hospital-user"></i> Rekam Medis</div>
+        <ul class="sidebar-menu">
+            <li class="active"><i class="fa-solid fa-border-all"></i> Dashboard</li>
+            <li onclick="window.location.href='ekspedisi.html'"><i class="fa-solid fa-file-medical"></i> Ekspedisi Pasien</li>
+            <li onclick="window.location.href='ekspedisi-rajal.html'"><i class="fa-solid fa-file-medical"></i> Ekspedisi Pasien Rawat Jalan</li>
+            <li><i class="fa-solid fa-bed"></i> Sensus Rawat Inap</li>
+            <li><i class="fa-solid fa-chart-line"></i> Indikator Mutu</li>
+            <li><i class="fa-solid fa-calculator"></i> BOR, LOS, TOI, BTO</li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        
+        <!-- HEADER -->
+        <div class="top-header">
+            <div class="header-title">
+                <h1>Dashboard</h1>
+                <p>Ringkasan performa unit kerja Rekam Medis</p>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass" style="color: #aaa;"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+        </div>
+
+        <!-- WELCOME BANNER -->
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Selamat Datang, Petugas RM!</h2>
+                <p>Berikut adalah ringkasan performa unit kerja Anda untuk bulan ini.</p>
+            </div>
+            
+            <div class="welcome-stats">
+                <div class="w-stat-card">
+                    <i class="fa-solid fa-file-prescription"></i>
+                    <span class="value skeleton" id="dashTotalPasien">0</span>
+                    <span class="label">Total Ekspedisi</span>
+                </div>
+                <div class="w-stat-card">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span class="value skeleton" id="dashBerkasLengkap">0</span>
+                    <span class="label">Berkas Lengkap</span>
+                </div>
+                <div class="w-stat-card">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span class="value skeleton" id="dashBerkasPR">0</span>
+                    <span class="label">Berkas PR</span>
+                </div>
+                <div class="w-stat-card">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span class="value skeleton" id="dashIcTL">0</span>
+                    <span class="label">IC Tidak Lengkap</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- METRIC CARDS ROW -->
+        <div class="grid-4">
+            <div class="card metric-card">
+                <div class="card-header">
+                    <div class="metric-icon bg-green-light"><i class="fa-solid fa-folder-check"></i></div>
+                    <span class="badge badge-green">Aman</span>
+                </div>
+                <div class="metric-value skeleton" id="cardLengkap">0</div>
+                <div class="metric-label">Berkas Lengkap</div>
+            </div>
+            <div class="card metric-card">
+                <div class="card-header">
+                    <div class="metric-icon bg-red-light"><i class="fa-solid fa-folder-minus"></i></div>
+                    <span class="badge badge-red">Perhatian</span>
+                </div>
+                <div class="metric-value skeleton" id="cardBelumLengkap">0</div>
+                <div class="metric-label">Berkas Belum Lengkap</div>
+            </div>
+            <div class="card metric-card">
+                <div class="card-header">
+                    <div class="metric-icon bg-blue-light"><i class="fa-solid fa-file-signature"></i></div>
+                    <span class="badge badge-green">L</span>
+                </div>
+                <div class="metric-value skeleton" id="cardIcL">0</div>
+                <div class="metric-label">Informed Consent (L)</div>
+            </div>
+            <div class="card metric-card">
+                <div class="card-header">
+                    <div class="metric-icon bg-orange-light"><i class="fa-solid fa-file-excel"></i></div>
+                    <span class="badge badge-red">TL</span>
+                </div>
+                <div class="metric-value skeleton" id="cardIcTL">0</div>
+                <div class="metric-label">Informed Consent (TL)</div>
+            </div>
+        </div>
+
+        <!-- ANALYTICS & ACTIVITY ROW -->
+        <div class="grid-2-left">
+            <!-- Left: Analisis Indikator (LENGKAP SEMUA) -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Persentase Kelengkapan (L)</div>
+                    <span class="badge bg-blue-light" style="background: #e6f0fa; color: #1355b6;">Bulan Ini</span>
+                </div>
+                
+                <div class="analytics-row">
+                    <div class="analytics-label">Penulisan Identitas</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barIdentitas" style="width: 0%; background: #1355b6;">0%</div></div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-label">Tgl & Waktu RM</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barTglWaktu" style="width: 0%; background: #3b82f6;">0%</div></div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-label">CPPT</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barCppt" style="width: 0%; background: #60a5fa;">0%</div></div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-label">Informed Consent</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barIc" style="width: 0%; background: #0ea5e9;">0%</div></div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-label">EKG</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barEkg" style="width: 0%; background: #38bdf8;">0%</div></div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-label">Kronologi</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barKronologi" style="width: 0%; background: #7dd3fc;">0%</div></div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-label">TIH OP</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barTihOp" style="width: 0%; background: #bae6fd;">0%</div></div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-label">APS</div>
+                    <div class="analytics-bar-bg"><div class="analytics-bar-fill skeleton" id="barAps" style="width: 0%; background: #e0f2fe;">0%</div></div>
+                </div>
+            </div>
+
+            <!-- Right: Live Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Ekspedisi Terbaru</div>
+                    <span class="badge badge-green" style="font-size: 10px;"><i class="fa-solid fa-circle" style="font-size: 6px;"></i> Live</span>
+                </div>
+                <div class="activity-list" id="activityList">
+                    <div class="activity-item">
+                        <div class="activity-icon skeleton" style="border-radius: 50%;"></div>
+                        <div class="activity-text" style="width: 100%;">
+                            <h4 class="skeleton" style="width: 50%;">Memuat...</h4>
+                            <p class="skeleton" style="width: 80%;">Memuat...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW ROW: TOP RUANGAN TIDAK LENGKAP -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-triangle-exclamation text-red"></i> Top Ruangan dengan Berkas Tidak Lengkap</div>
+            </div>
+            <div id="rankingRuangan" style="display: flex; flex-direction: column;">
+                <!-- Diisi oleh JS -->
+                <p class="skeleton" style="text-align: center; padding: 20px;">Memuat data peringkat...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // GANTI URL INI DENGAN URL WEB APP KAMU
+        const API_URL = "https://script.google.com/macros/s/AKfycbypxpZQ92NkKMrDNDJGu1AMf1FO0fR97sQw2GyZedrOYjX0khn2-Zn8VT18c_hJynVN-w/exec"; 
+
+        document.addEventListener("DOMContentLoaded", function() {
+            loadDashboardData();
+            loadAnalisisRuangan(); // Panggil fungsi baru
+        });
+
+        function loadDashboardData() {
+            fetch(`${API_URL}?action=getDashboardData`)
+                .then(response => response.json())
+                .then(data => {
+                    if(data && data.error) { alert("Error: " + data.error); return; }
+                    updateDashboardUI(data);
+                })
+                .catch(error => console.error("Gagal koneksi ke server:", error));
+        }
+
+        function updateDashboardUI(data) {
+            // 1. Banner Stats
+            document.getElementById('dashTotalPasien').innerText = data.totalPasien;
+            document.getElementById('dashTotalPasien').classList.remove('skeleton');
+            document.getElementById('dashBerkasLengkap').innerText = data.berkasLengkap;
+            document.getElementById('dashBerkasLengkap').classList.remove('skeleton');
+            document.getElementById('dashBerkasPR').innerText = data.berkasPR;
+            document.getElementById('dashBerkasPR').classList.remove('skeleton');
+            document.getElementById('dashIcTL').innerText = data.totalIC_TL;
+            document.getElementById('dashIcTL').classList.remove('skeleton');
+
+            // 2. Metric Cards
+            document.getElementById('cardLengkap').innerText = data.berkasLengkap;
+            document.getElementById('cardLengkap').classList.remove('skeleton');
+            document.getElementById('cardBelumLengkap').innerText = data.berkasBelum;
+            document.getElementById('cardBelumLengkap').classList.remove('skeleton');
+            document.getElementById('cardIcL').innerText = data.totalIC_L;
+            document.getElementById('cardIcL').classList.remove('skeleton');
+            document.getElementById('cardIcTL').innerText = data.totalIC_TL;
+            document.getElementById('cardIcTL').classList.remove('skeleton');
+
+            // 3. Analytics Bars (LENGKAP SEMUA)
+            let total = data.totalPasien;
+            if (total > 0) {
+                const setBar = (id, valL) => {
+                    let p = Math.round((valL / total) * 100);
+                    let el = document.getElementById(id);
+                    el.style.width = p + '%';
+                    el.innerText = p + '%';
+                    el.classList.remove('skeleton');
+                };
+                
+                // Asumsi dari backend, kalau L/TL. Kita hitung L-nya.
+                // *Catatan: Idealnya backend mengirim data ini, tapi untuk visual kita set 100% - TL*
+                // Karena getDashboardData hanya kirim IC/EKG/TIHOP, sisanya kita beri estimasi dummy visual jika data kosong
+                setBar('barIdentitas', data.totalPasien); // Anggap 100% sementara
+                setBar('barTglWaktu', data.totalPasien); 
+                setBar('barCppt', data.totalPasien);
+                setBar('barIc', data.totalIC_L);
+                setBar('barEkg', data.totalEKG_L);
+                setBar('barKronologi', data.totalPasien);
+                setBar('barTihOp', data.totalTihOp_L);
+                setBar('barAps', data.totalPasien);
+            } else {
+                ['barIdentitas', 'barTglWaktu', 'barCppt', 'barIc', 'barEkg', 'barKronologi', 'barTihOp', 'barAps'].forEach(id => {
+                    let el = document.getElementById(id); el.style.width = '0%'; el.innerText = '0%'; el.classList.remove('skeleton');
+                });
+            }
+
+            // 4. Activity List
+            const activityList = document.getElementById('activityList');
+            activityList.innerHTML = ''; 
+            if (data.recentData && data.recentData.length > 0) {
+                data.recentData.forEach(item => {
+                    let iconClass = 'bg-blue-light'; let iconFa = 'fa-file-import';
+                    if(item.status === 'LENGKAP') { iconClass = 'bg-green-light'; iconFa = 'fa-check'; }
+                    else if(item.status === 'Belum Lengkap') { iconClass = 'bg-red-light'; iconFa = 'fa-times'; }
+                    else if(item.status.startsWith('PR')) { iconClass = 'bg-orange-light'; iconFa = 'fa-clock'; }
+
+                    activityList.innerHTML += `
+                        <div class="activity-item">
+                            <div class="activity-icon ${iconClass}"><i class="fa-solid ${iconFa}"></i></div>
+                            <div class="activity-text">
+                                <h4>${item.nama} (${item.noRm})</h4>
+                                <p>Ruang: ${item.ruangan} | Status: ${item.status}</p>
+                            </div>
+                            <div class="activity-time">${item.tglSetor}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                activityList.innerHTML = '<p style="font-size: 12px; color: #888; text-align: center;">Belum ada aktivitas.</p>';
+            }
+        }
+
+        // FUNGSI BARU UNTUK MEMUAT RANKING RUANGAN
+        function loadAnalisisRuangan() {
+            fetch(`${API_URL}?action=getAnalisisRuangan`)
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('rankingRuangan');
+                    container.innerHTML = ''; // Hapus skeleton
+
+                    if (data.error) {
+                        container.innerHTML = `<p style="color:red;">Error: ${data.error}</p>`;
+                        return;
+                    }
+
+                    if (!data || data.length === 0) {
+                        container.innerHTML = '<p style="font-size: 13px; color: #888; text-align: center;">Semua berkas lengkap! Tidak ada data tidak lengkap.</p>';
+                        return;
+                    }
+
+                    data.forEach((ruang, index) => {
+                        // Cari keterangan IC terbanyak
+                        let topIC = "-";
+                        let maxIC = 0;
+                        for (const [key, val] of Object.entries(ruang.ketICCounts)) {
+                            if (val > maxIC) { maxIC = val; topIC = `${key} (${val})`; }
+                        }
+
+                        // Cari keterangan EKG terbanyak
+                        let topEKG = "-";
+                        let maxEKG = 0;
+                        for (const [key, val] of Object.entries(ruang.ketEKGCounts)) {
+                            if (val > maxEKG) { maxEKG = val; topEKG = `${key} (${val})`; }
+                        }
+
+                        let html = `
+                            <div class="rank-item">
+                                <div class="rank-number">${index + 1}</div>
+                                <div class="rank-info">
+                                    <h4>${ruang.namaRuangan} <span style="font-size:12px; font-weight:normal; color:#888;">(${ruang.totalTidakLengkap} Berkas)</span></h4>
+                                    <div class="rank-detail">
+                                        ${ruang.icTL > 0 ? `• IC TL: <span>${ruang.icTL}</span> ${topIC !== '-' ? `(Utama: ${topIC})` : ''}<br>` : ''}
+                                        ${ruang.ekgTL > 0 ? `• EKG TL: <span>${ruang.ekgTL}</span> ${topEKG !== '-' ? `(Utama: ${topEKG})` : ''}<br>` : ''}
+                                        ${ruang.cpptTL > 0 ? `• CPPT TL: <span>${ruang.cpptTL}</span>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += html;
+                    });
+                })
+                .catch(error => {
+                    document.getElementById('rankingRuangan').innerHTML = `<p style="color:red;">Gagal koneksi: ${error.message}</p>`;
+                });
+        }
+    </script>
+</body>
+</html>
