@@ -4,113 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Input Ekspedisi & Review Berkas - Rekam Medis</title>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --primary-blue: #1355b6;
-            --bg-light: #f4f7fb;
-            --text-main: #333333;
-            --text-muted: #888888;
-            --white: #ffffff;
-            --border-color: #e0e0e0;
-            --green: #28a745;
-            --red: #dc3545;
-            --orange: #fd7e14;
+            --primary-blue: #1355b6; --bg-light: #f4f7fb; --text-main: #333333;
+            --text-muted: #888888; --white: #ffffff; --border-color: #e0e0e0;
+            --green: #28a745; --red: #dc3545; --orange: #fd7e14;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-main);
-            padding: 20px 30px;
-            display: flex;
-            justify-content: center;
-        }
-
+        body { background-color: var(--bg-light); color: var(--text-main); padding: 20px 30px; display: flex; justify-content: center; }
         .container { width: 100%; display: flex; flex-direction: column; gap: 20px; }
-
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
         .page-title h1 { font-size: 22px; color: #222; }
         .page-title p { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
-
-        .btn-back {
-            background: var(--white); border: 1px solid var(--border-color);
-            padding: 10px 15px; border-radius: 8px; cursor: pointer;
-            color: var(--text-main); font-weight: 500; text-decoration: none;
-            display: flex; align-items: center; gap: 8px; transition: 0.3s;
-        }
+        .btn-back { background: var(--white); border: 1px solid var(--border-color); padding: 10px 15px; border-radius: 8px; cursor: pointer; color: var(--text-main); font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
         .btn-back:hover { background: #eef0f4; }
-
         .main-layout { display: grid; grid-template-columns: 2.2fr 1fr; gap: 20px; align-items: start; }
-
-        .card {
-            background: var(--white); border-radius: 12px; padding: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4;
-        }
-
-        .card-title {
-            font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-bottom: 15px;
-            border-bottom: 1px solid #eef0f4; color: var(--primary-blue);
-            display: flex; align-items: center; gap: 10px;
-        }
-
+        .card { background: var(--white); border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
+        .card-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eef0f4; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .form-group { display: flex; flex-direction: column; gap: 8px; }
         .form-group.full-width { grid-column: span 2; }
         .form-group label { font-size: 13px; font-weight: 500; color: #555; }
-
-        .form-group input, .form-group select, .form-group textarea {
-            padding: 10px 12px; border: 1px solid var(--border-color);
-            border-radius: 8px; font-size: 14px; outline: none;
-            transition: 0.3s; background-color: #fafbfc;
-        }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--primary-blue); background-color: var(--white);
-            box-shadow: 0 0 0 3px rgba(19, 85, 182, 0.1);
-        }
-
-        .review-section {
-            margin-top: 20px; background: #f8fafc; padding: 20px;
-            border-radius: 10px; border: 1px dashed #cbd5e1;
-        }
+        .form-group input, .form-group select, .form-group textarea { padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; outline: none; transition: 0.3s; background-color: #fafbfc; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); background-color: var(--white); box-shadow: 0 0 0 3px rgba(19, 85, 182, 0.1); }
+        .review-section { margin-top: 20px; background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px dashed #cbd5e1; }
         .review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-        .review-item {
-            background: var(--white); padding: 15px; border-radius: 8px;
-            border: 1px solid #eef0f4; display: flex; flex-direction: column; gap: 10px;
-        }
+        .review-item { background: var(--white); padding: 15px; border-radius: 8px; border: 1px solid #eef0f4; display: flex; flex-direction: column; gap: 10px; }
         .review-label { font-size: 13px; font-weight: 600; color: #444; }
-
         .radio-group { display: flex; gap: 20px; }
         .radio-group label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; font-weight: 500; }
-        .radio-group input[type="radio"] {
-            appearance: none; width: 16px; height: 16px; border: 2px solid #ccc;
-            border-radius: 50%; outline: none; cursor: pointer; position: relative; transition: 0.2s;
-        }
+        .radio-group input[type="radio"] { appearance: none; width: 16px; height: 16px; border: 2px solid #ccc; border-radius: 50%; outline: none; cursor: pointer; position: relative; transition: 0.2s; }
         .radio-group input[type="radio"]:checked { border-color: var(--primary-blue); }
-        .radio-group input[type="radio"]:checked::after {
-            content: ''; position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%); width: 8px; height: 8px;
-            background: var(--primary-blue); border-radius: 50%;
-        }
-
-        .keterangan-khusus { display: none; margin-top: 5px; }
+        .radio-group input[type="radio"]:checked::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; background: var(--primary-blue); border-radius: 50%; }
+        .keterangan-khusus { margin-top: 5px; } /* SELALU MUNCUL */
         .keterangan-khusus select { width: 100%; padding: 8px; font-size: 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
-
-        .btn-submit {
-            background: var(--primary-blue); color: var(--white); border: none;
-            padding: 12px 25px; border-radius: 8px; font-size: 14px;
-            font-weight: 600; cursor: pointer; margin-top: 25px;
-            display: flex; align-items: center; justify-content: center;
-            gap: 10px; transition: 0.3s; width: 100%;
-        }
+        .btn-submit { background: var(--primary-blue); color: var(--white); border: none; padding: 12px 25px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 25px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; width: 100%; }
         .btn-submit:hover { background: #0e4394; }
         .btn-submit:disabled { background: #a0bce6; cursor: not-allowed; }
-
+        
         /* PANEL STATISTIK */
         .stat-panel-title { font-size: 14px; font-weight: 600; color: #555; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
         .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
@@ -120,49 +54,42 @@
         .badge-mini { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
         .bg-green-light { background: #e6f8ec; color: var(--green); }
         .bg-red-light { background: #fce8e8; color: var(--red); }
+        
+        /* RINCIAN KETERANGAN */
+        .detail-list { display: flex; flex-direction: column; gap: 5px; font-size: 12px; margin-top: 5px; }
+        .detail-row { display: flex; justify-content: space-between; }
+        .detail-row span:first-child { color: #666; }
+        .detail-row span:last-child { font-weight: 700; color: #333; }
 
         /* TABLE SECTION */
         .table-header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
         .filter-group { display: flex; align-items: center; gap: 15px; background: #f8fafc; padding: 10px 15px; border-radius: 8px; border: 1px solid #eef0f4; }
         .filter-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #555; }
         .filter-item input[type="date"], .filter-item select { padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; outline: none; }
-
         .table-responsive { overflow-x: auto; border: 1px solid #eef0f4; border-radius: 8px; padding-bottom: 5px; }
         table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; min-width: 100%; }
         th { background-color: #f8fafc; color: #555; font-weight: 600; text-align: center; padding: 10px; border-bottom: 1px solid var(--border-color); border-right: 1px solid #eef0f4; }
         td { padding: 10px; border-bottom: 1px solid #eef0f4; border-right: 1px solid #eef0f4; color: #444; vertical-align: middle; text-align: center; }
         td.text-left { text-align: left; }
         tbody tr:hover { background-color: #fafbfc; }
-
         .badge { padding: 4px 8px; border-radius: 20px; font-size: 10px; font-weight: 600; display: inline-block; }
         .badge-lengkap { background: #e6f8ec; color: var(--green); }
         .badge-belum { background: #fce8e8; color: var(--red); }
         .badge-pr { background: #fff3e0; color: var(--orange); }
-
         .text-l { color: var(--green); font-weight: 700; }
         .text-tl { color: var(--red); font-weight: 700; }
         .ket-kecil { display: block; font-size: 9px; color: #888; margin-top: 3px; white-space: normal; }
-
         .alert { padding: 15px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; display: none; }
         .alert-success { background: #e6f8ec; color: #155724; border: 1px solid #c3e6cb; }
         .alert-error { background: #fce8e8; color: #721c24; border: 1px solid #f5c6cb; }
-
         .spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-
         .pagination-info { text-align: right; font-size: 12px; color: #666; margin-top: 15px; }
-        
-        @media (max-width: 1024px) {
-            .main-layout { grid-template-columns: 1fr; }
-            .table-header-actions { flex-direction: column; align-items: flex-start; }
-        }
+        @media (max-width: 1024px) { .main-layout { grid-template-columns: 1fr; } .table-header-actions { flex-direction: column; align-items: flex-start; } }
     </style>
 </head>
 <body>
-
     <div class="container">
-        
-        <!-- HEADER -->
         <div class="page-header">
             <div class="page-title">
                 <h1>Input Ekspedisi & Review Berkas</h1>
@@ -175,9 +102,7 @@
 
         <div id="alertBox" class="alert"></div>
 
-        <!-- LAYOUT UTAMA -->
         <div class="main-layout">
-            
             <!-- KOLOM KIRI: FORM -->
             <div class="card">
                 <div class="card-title"><i class="fa-solid fa-file-medical"></i> Formulir Ekspedisi & Review</div>
@@ -218,14 +143,21 @@
                             <label for="tanggalPulang">Tanggal Pasien Pulang <span style="color:red">*</span></label>
                             <input type="date" id="tanggalPulang" name="tanggalPulang" required>
                         </div>
+                        
+                        <!-- OPSI PENJAMIN BARU -->
                         <div class="form-group">
                             <label for="penjamin">Penjamin <span style="color:red">*</span></label>
                             <select id="penjamin" name="penjamin" required>
                                 <option value="">-- Pilih Penjamin --</option>
                                 <option value="BPJS-NON PBI">BPJS-NON PBI</option>
                                 <option value="BPJS-PBI">BPJS-PBI</option>
+                                <option value="BPJS KETENAGAKERJAAN">BPJS KETENAGAKERJAAN</option>
+                                <option value="JASA RAHARJA">JASA RAHARJA</option>
+                                <option value="BAYAR SENDIRI">BAYAR SENDIRI</option>
+                                <option value="ASURANSI">ASURANSI</option>
                             </select>
                         </div>
+                        
                         <div class="form-group">
                             <label for="dpjp">DPJP <span style="color:red">*</span></label>
                             <select id="dpjp" name="dpjp" required>
@@ -286,7 +218,6 @@
                         </div>
                     </div>
 
-                    <!-- REVIEW BERKAS SECTION -->
                     <div class="review-section">
                         <div class="card-title" style="border: none; padding: 0; margin-bottom: 15px; font-size: 14px;">
                             <i class="fa-solid fa-clipboard-check"></i> Review Kelengkapan Berkas
@@ -313,38 +244,49 @@
                                     <label><input type="radio" name="cppt" value="L"> L</label>
                                 </div>
                             </div>
+
+                            <!-- IC: Keterangan SELALU MUNCUL -->
                             <div class="review-item">
                                 <div class="review-label">4. Informed Consent</div>
                                 <div class="radio-group">
-                                    <label><input type="radio" name="informedConsent" value="TL" required onchange="toggleKeterangan('ic')"> TL</label>
-                                    <label><input type="radio" name="informedConsent" value="L" onchange="toggleKeterangan('ic')"> L</label>
+                                    <label><input type="radio" name="informedConsent" value="TL" required> TL</label>
+                                    <label><input type="radio" name="informedConsent" value="L"> L</label>
                                 </div>
-                                <div class="keterangan-khusus" id="ketIC">
+                                <div class="keterangan-khusus">
                                     <select name="ketInformedConsent">
                                         <option value="">-- Keterangan IC --</option>
-                                        <option value="TTD Dokter Kosong">TTD Dokter Kosong</option>
-                                        <option value="TTD Pasien/Keluarga Kosong">TTD Pasien/Keluarga Kosong</option>
-                                        <option value="Nama Terang Tidak Ada">Nama Terang Tidak Ada</option>
-                                        <option value="Tanggal Tidak Ada">Tanggal Tidak Ada</option>
+                                        <option value="SUDAH UPLOAD">SUDAH UPLOAD</option>
+                                        <option value="BELUM UPLOAD">BELUM UPLOAD</option>
+                                        <option value="HASIL UPLOAD TIDAK JELAS">HASIL UPLOAD TIDAK JELAS</option>
+                                        <option value="TTD DOKTER/PPA KOSONG">TTD DOKTER/PPA KOSONG</option>
+                                        <option value="TTD PASIEN KOSONG">TTD PASIEN KOSONG</option>
+                                        <option value="TANDA CEKLIST KOSONG">TANDA CEKLIST KOSONG</option>
+                                        <option value="TIDAK ADA IC">TIDAK ADA IC</option>
+                                        <option value="HASIL UPLOAD ERROR">HASIL UPLOAD ERROR</option>
                                     </select>
                                 </div>
                             </div>
+
+                            <!-- EKG: Keterangan SELALU MUNCUL -->
                             <div class="review-item">
                                 <div class="review-label">5. EKG</div>
                                 <div class="radio-group">
-                                    <label><input type="radio" name="ekg" value="TL" required onchange="toggleKeterangan('ekg')"> TL</label>
-                                    <label><input type="radio" name="ekg" value="L" onchange="toggleKeterangan('ekg')"> L</label>
+                                    <label><input type="radio" name="ekg" value="TL" required> TL</label>
+                                    <label><input type="radio" name="ekg" value="L"> L</label>
                                 </div>
-                                <div class="keterangan-khusus" id="ketEKG">
+                                <div class="keterangan-khusus">
                                     <select name="ketEkg">
                                         <option value="">-- Keterangan EKG --</option>
-                                        <option value="Hasil Tidak Ada">Hasil Tidak Ada</option>
-                                        <option value="TTD Dokter Kosong">TTD Dokter Kosong</option>
-                                        <option value="Tanggal Tidak Ada">Tanggal Tidak Ada</option>
-                                        <option value="Tidak Terbaca">Tidak Terbaca</option>
+                                        <option value="SUDAH UPLOAD">SUDAH UPLOAD</option>
+                                        <option value="BELUM UPLOAD">BELUM UPLOAD</option>
+                                        <option value="HASIL UPLOAD TIDAK JELAS">HASIL UPLOAD TIDAK JELAS</option>
+                                        <option value="BELUM ADA BACAAN">BELUM ADA BACAAN</option>
+                                        <option value="TIDAK ADA EKG">TIDAK ADA EKG</option>
+                                        <option value="HASIL UPLOAD ERROR">HASIL UPLOAD ERROR</option>
                                     </select>
                                 </div>
                             </div>
+
                             <div class="review-item">
                                 <div class="review-label">6. Kronologi</div>
                                 <div class="radio-group">
@@ -426,30 +368,37 @@
                     </div>
                 </div>
 
-                <!-- KELENGKAPAN BERKAS (DIPISAH SATU-SATU) -->
-                <div class="sum-item" style="background: #e6f0fa; border-color: #cce0ff;">
-                    <div class="sum-label" style="color: var(--primary-blue);">Kelengkapan Berkas</div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 5px;">
-                        <span>LENGKAP</span> <strong id="statBerkasLengkap">0</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
-                        <span>TIDAK PERLU SETOR</span> <strong id="statBerkasTdkPerlu">0</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
-                        <span>PR RUANGAN</span> <strong id="statBerkasPRRuang">0</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
-                        <span>PR POLI</span> <strong id="statBerkasPRPoli">0</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
-                        <span>PR IGD</span> <strong id="statBerkasPRIGD">0</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 3px;">
-                        <span>PR IBS</span> <strong id="statBerkasPRIBS">0</strong>
+                <!-- RINCIAN KELENGKAPAN BERKAS (LENGKAP, TIDAK PERLU SETOR, PR, dll) -->
+                <div class="sum-item" style="background: #e6f0fa; border-color: #cce0ff; margin-bottom: 15px;">
+                    <div class="sum-label" style="color: var(--primary-blue);">Status Berkas</div>
+                    <div class="detail-list">
+                        <div class="detail-row"><span>LENGKAP</span> <span id="statBerkasLengkap">0</span></div>
+                        <div class="detail-row"><span>TIDAK PERLU SETOR</span> <span id="statBerkasTdkPerlu">0</span></div>
+                        <div class="detail-row"><span>PR RUANGAN</span> <span id="statBerkasPRRuang">0</span></div>
+                        <div class="detail-row"><span>PR POLI</span> <span id="statBerkasPRPoli">0</span></div>
+                        <div class="detail-row"><span>PR IGD</span> <span id="statBerkasPRIGD">0</span></div>
+                        <div class="detail-row"><span>PR IBS</span> <span id="statBerkasPRIBS">0</span></div>
                     </div>
                 </div>
+
+                <!-- RINCIAN KETERANGAN IC (BARU) -->
+                <div class="sum-item" style="background: #f8fafc; border-color: #cce0ff;">
+                    <div class="sum-label" style="color: var(--primary-blue); margin-bottom: 5px;">Rincian Keterangan IC</div>
+                    <div class="detail-list" id="listDetailIC">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+
+                <!-- RINCIAN KETERANGAN EKG (BARU) -->
+                <div class="sum-item" style="background: #f8fafc; border-color: #cce0ff; margin-top: 10px;">
+                    <div class="sum-label" style="color: var(--primary-blue); margin-bottom: 5px;">Rincian Keterangan EKG</div>
+                    <div class="detail-list" id="listDetailEKG">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+
             </div>
-        </div> <!-- End Main Layout -->
+        </div>
 
         <!-- TABLE CARD -->
         <div class="card">
@@ -510,26 +459,17 @@
                         </tr>
                     </thead>
                     <tbody id="tbodyEkspedisi">
-                        <tr>
-                            <td colspan="20" style="text-align: center; color: #888; padding: 20px;">Memuat data dari server...</td>
-                        </tr>
+                        <tr><td colspan="20" style="text-align: center; color: #888; padding: 20px;">Memuat data dari server...</td></tr>
                     </tbody>
                 </table>
             </div>
             
-            <div class="pagination-info" id="paginationInfo">
-                Memuat data...
-            </div>
+            <div class="pagination-info" id="paginationInfo">Memuat data...</div>
         </div>
-
     </div>
 
     <script>
-        // ==========================================
-        // KONFIGURASI API GITHUB -> APPS SCRIPT
-        // ==========================================
-        const API_URL = "https://script.google.com/macros/s/AKfycbwEII39tBXOEGLCHIhxfCEw5K9y_3j9Ioz3LcuB5iOmdFo0HrMI6bbEziR6XBJ-2Net2A/exec"; 
-
+        const API_URL = "https://script.google.com/macros/s/AKfycbypxpZQ92NkKMrDNDJGu1AMf1FO0fR97sQw2GyZedrOYjX0khn2-Zn8VT18c_hJynVN-w/exec"; 
         let allDataEkspedisi = []; 
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -537,18 +477,6 @@
             document.getElementById('tanggalPulang').value = today;
             loadData(); 
         });
-
-        function toggleKeterangan(type) {
-            if (type === 'ic') {
-                const isTL = document.querySelector('input[name="informedConsent"][value="TL"]').checked;
-                document.getElementById('ketIC').style.display = isTL ? 'block' : 'none';
-                if(!isTL) document.querySelector('select[name="ketInformedConsent"]').value = "";
-            } else if (type === 'ekg') {
-                const isTL = document.querySelector('input[name="ekg"][value="TL"]').checked;
-                document.getElementById('ketEKG').style.display = isTL ? 'block' : 'none';
-                if(!isTL) document.querySelector('select[name="ketEkg"]').value = "";
-            }
-        }
 
         function showAlert(message, type) {
             const alertBox = document.getElementById('alertBox');
@@ -570,7 +498,6 @@
                         tbody.innerHTML = `<tr><td colspan="20" style="text-align: center; color: red; padding: 20px;">Gagal memuat data: ${data.error}</td></tr>`;
                         return;
                     }
-                    
                     allDataEkspedisi = data || []; 
                     hitungStatistikDariData(allDataEkspedisi);
                     applyFilter(); 
@@ -582,7 +509,6 @@
 
         function submitData(event) {
             event.preventDefault(); 
-
             const btn = document.getElementById('btnSubmit');
             const spinner = document.getElementById('spinner');
             const icon = document.getElementById('iconSubmit');
@@ -613,17 +539,10 @@
                 tanggalSetor: new Date().toISOString().split('T')[0] 
             };
 
-            const payload = {
-                action: "simpanData",
-                formData: formData
-            };
-
             fetch(API_URL, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "text/plain;charset=utf-8", 
-                },
-                body: JSON.stringify(payload)
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "simpanData", formData: formData })
             })
             .then(response => response.json())
             .then(data => {
@@ -632,7 +551,6 @@
                     showAlert('<i class="fa-solid fa-check-circle"></i> ' + data.message, 'success');
                     document.getElementById('formEkspedisi').reset();
                     document.getElementById('tanggalPulang').value = new Date().toISOString().split('T')[0];
-                    toggleKeterangan('ic'); toggleKeterangan('ekg');
                     loadData(); 
                 } else {
                     showAlert('<i class="fa-solid fa-exclamation-circle"></i> ' + data.message, 'error');
@@ -645,11 +563,10 @@
         }
 
         function resetButton() {
-            const btn = document.getElementById('btnSubmit');
-            const spinner = document.getElementById('spinner');
-            const icon = document.getElementById('iconSubmit');
-            const text = document.getElementById('textSubmit');
-            btn.disabled = false; spinner.style.display = 'none'; icon.style.display = 'block'; text.innerText = 'Simpan Data Ekspedisi & Review';
+            document.getElementById('btnSubmit').disabled = false; 
+            document.getElementById('spinner').style.display = 'none'; 
+            document.getElementById('iconSubmit').style.display = 'block'; 
+            document.getElementById('textSubmit').innerText = 'Simpan Data Ekspedisi & Review';
         }
 
         function applyFilter() {
@@ -682,20 +599,17 @@
             applyFilter();
         }
 
-        // ==========================================
-        // FUNGSI STATISTIK (SUDAH DIPISAH PER STATUS)
-        // ==========================================
+        // FUNGSI STATISTIK DIPERBARUI (MENGHITUNG KETERANGAN)
         function hitungStatistikDariData(data) {
             let total = data.length;
             let icL = 0, icTL = 0, ekgL = 0, ekgTL = 0;
             let kronL = 0, kronTL = 0, tihL = 0, tihTL = 0, apsL = 0, apsTL = 0;
             
-            let berkasLengkap = 0;
-            let berkasTdkPerlu = 0;
-            let berkasPRRuang = 0;
-            let berkasPRPoli = 0;
-            let berkasPRIGD = 0;
-            let berkasPRIBS = 0;
+            let berkasLengkap = 0, berkasTdkPerlu = 0, berkasPRRuang = 0, berkasPRPoli = 0, berkasPRIGD = 0, berkasPRIBS = 0;
+
+            // Objek penampung keterangan
+            let ketICCount = {};
+            let ketEKGCount = {};
 
             data.forEach(item => {
                 if(item.revIc === 'L') icL++; else if(item.revIc === 'TL') icTL++;
@@ -704,15 +618,25 @@
                 if(item.revTihOp === 'L') tihL++; else if(item.revTihOp === 'TL') tihTL++;
                 if(item.revAps === 'L') apsL++; else if(item.revAps === 'TL') apsTL++;
 
-                // Hitung Status Berkas satu per satu
                 if(item.status === 'LENGKAP') berkasLengkap++;
                 else if(item.status === 'TIDAK PERLU SETOR') berkasTdkPerlu++;
                 else if(item.status === 'PR RUANGAN') berkasPRRuang++;
                 else if(item.status === 'PR POLI') berkasPRPoli++;
                 else if(item.status === 'PR IGD') berkasPRIGD++;
                 else if(item.status === 'PR IBS') berkasPRIBS++;
+
+                // Hitung Keterangan IC (jika ada isinya)
+                if (item.ketIc && item.ketIc !== '') {
+                    ketICCount[item.ketIc] = (ketICCount[item.ketIc] || 0) + 1;
+                }
+                
+                // Hitung Keterangan EKG (jika ada isinya)
+                if (item.ketEkg && item.ketEkg !== '') {
+                    ketEKGCount[item.ketEkg] = (ketEKGCount[item.ketEkg] || 0) + 1;
+                }
             });
 
+            // Update Angka Utama
             document.getElementById('statTotalPasien').innerText = total;
             document.getElementById('statIcL').innerText = icL;
             document.getElementById('statIcTL').innerText = icTL;
@@ -731,11 +655,33 @@
             document.getElementById('statBerkasPRPoli').innerText = berkasPRPoli;
             document.getElementById('statBerkasPRIGD').innerText = berkasPRIGD;
             document.getElementById('statBerkasPRIBS').innerText = berkasPRIBS;
+
+            // Render List Rincian IC
+            const listIC = document.getElementById('listDetailIC');
+            listIC.innerHTML = '';
+            if (Object.keys(ketICCount).length === 0) {
+                listIC.innerHTML = '<div class="detail-row"><span>- Belum ada data -</span></div>';
+            } else {
+                for (const [key, value] of Object.entries(ketICCount)) {
+                    listIC.innerHTML += `<div class="detail-row"><span>${key}</span> <span>${value}</span></div>`;
+                }
+            }
+
+            // Render List Rincian EKG
+            const listEKG = document.getElementById('listDetailEKG');
+            listEKG.innerHTML = '';
+            if (Object.keys(ketEKGCount).length === 0) {
+                listEKG.innerHTML = '<div class="detail-row"><span>- Belum ada data -</span></div>';
+            } else {
+                for (const [key, value] of Object.entries(ketEKGCount)) {
+                    listEKG.innerHTML += `<div class="detail-row"><span>${key}</span> <span>${value}</span></div>`;
+                }
+            }
         }
 
         function formatReviewCell(status, keterangan) {
             let html = status === 'L' ? '<span class="text-l">L</span>' : '<span class="text-tl">TL</span>';
-            if (status === 'TL' && keterangan && keterangan !== '-' && keterangan !== '') {
+            if (keterangan && keterangan !== '-' && keterangan !== '') {
                 html += `<span class="ket-kecil">(${keterangan})</span>`;
             }
             return html;
