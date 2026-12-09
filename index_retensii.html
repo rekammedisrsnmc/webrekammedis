@@ -117,13 +117,21 @@
         .btn-filter-outline:hover { background: var(--gray-100); }
         .btn-filter-success { background: var(--green); color: white; }
         .btn-filter-success:hover { background: #1e8449; box-shadow: 0 4px 12px rgba(39,174,96,0.3); }
+        .btn-tampilkan { background: var(--primary-blue); color: white; padding: 10px 24px; font-size: 0.95rem; font-weight: 700; box-shadow: 0 4px 12px rgba(19,85,182,0.3); }
+        .btn-tampilkan:hover { background: #0e4394; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(19,85,182,0.4); }
         .search-bar { display: flex; gap: 0.75rem; flex: 2; min-width: 200px; }
         .search-bar input { flex: 1; padding: 8px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.9rem; transition: var(--transition); background: white; outline: none; }
         .search-bar input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(19,85,182,0.1); }
 
+        /* Placeholder empty */
+        .empty-placeholder { text-align: center; padding: 3rem 1rem; }
+        .empty-placeholder .icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+        .empty-placeholder h4 { color: var(--gray-600); font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .empty-placeholder p { color: var(--gray-400); font-size: 0.9rem; line-height: 1.6; max-width: 400px; margin: 0 auto; }
+
         /* Table */
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
-        .table-scroll { max-height: 450px; overflow-y: auto; }
+        .table-scroll { max-height: 500px; overflow-y: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
         thead { position: sticky; top: 0; z-index: 10; }
         th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--gray-200); }
@@ -137,11 +145,22 @@
         /* Pagination */
         .pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1rem 0 0 0; border-top: 1px solid var(--gray-200); margin-top: 1rem; }
         .pagination .info { color: var(--gray-500); font-size: 0.85rem; }
-        .pagination .pages { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+        .pagination .pages { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
         .pagination .pages button { padding: 6px 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: white; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: var(--transition); color: var(--gray-600); }
         .pagination .pages button:hover:not(.active):not(:disabled) { background: var(--gray-50); border-color: var(--gray-300); }
         .pagination .pages button.active { background: var(--primary-blue); color: white; border-color: var(--primary-blue); }
         .pagination .pages button:disabled { opacity: 0.4; cursor: not-allowed; }
+        
+        .per-page-select {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.85rem; color: var(--gray-600);
+        }
+        .per-page-select select {
+            padding: 5px 10px; border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600;
+            color: var(--gray-700); background: white; outline: none; cursor: pointer;
+        }
+        .per-page-select select:focus { border-color: var(--primary-blue); }
 
         /* Empty State */
         .empty-state { text-align: center; padding: 3rem 1rem; }
@@ -153,7 +172,7 @@
         .action-dropdown { position: relative; display: inline-block; }
         .action-btn { background: var(--gray-100); border: none; padding: 4px 14px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; transition: var(--transition); color: var(--gray-600); }
         .action-btn:hover { background: var(--gray-200); }
-        .dropdown-content { display: none; position: absolute; right: 0; top: calc(100% + 6px); background: white; min-width: 140px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 20; border: 1px solid var(--gray-200); }
+        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 140px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 20; border: 1px solid var(--gray-200); }
         .dropdown-content.show { display: block; }
         .dropdown-content button { width: 100%; padding: 10px 16px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.85rem; transition: var(--transition); display: flex; align-items: center; gap: 8px; }
         .dropdown-content button:hover { background: var(--gray-50); }
@@ -207,6 +226,7 @@
             .search-bar { flex-direction: column; }
             .pagination { flex-direction: column; align-items: stretch; text-align: center; }
             .pagination .pages { justify-content: center; }
+            .per-page-select { justify-content: center; }
             table { font-size: 0.78rem; }
             th, td { padding: 8px 10px; }
         }
@@ -354,9 +374,9 @@
 <script>
     // ==================== KONFIGURASI ====================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrTcV6Jt00-JRZMLml5d0YDpBEueP7DPnMmIPuaDqy0ttRVIvexUFsjRlRLoiYVjUN/exec";
-    const ITEMS_PER_PAGE = 25;
     
-    let currentUser = { username: "petugas", fullName: "Petugas RM" }; // Login dihapus, hardcode
+    // State
+    let currentUser = { username: "petugas", fullName: "Petugas RM" };
     let dataPasien = [];
     let filteredData = [];
     let currentPage = 1;
@@ -365,22 +385,20 @@
     let currentFilter = 'today';
     let searchQuery = '';
     let autoFillData = null;
+    let dataLoaded = false;       // ← TANDA DATA SUDAH DI-LOAD
+    let itemsPerPage = 50;        // ← Default 50/halaman
     
     const app = document.getElementById('app');
     const toast = document.getElementById('toast');
     
-    // ==================== SIDEBAR TOGGLE ====================
+    // ==================== SIDEBAR ====================
     function toggleSidebar() {
-        const sidebar = document.getElementById('sidebar');
-        const mainContent = document.getElementById('mainContent');
-        sidebar.classList.toggle('hidden');
-        mainContent.classList.toggle('expanded');
+        document.getElementById('sidebar').classList.toggle('hidden');
+        document.getElementById('mainContent').classList.toggle('expanded');
     }
-
     function toggleSubmenu(event, wrapperId) {
         if(event) event.stopPropagation(); 
-        const wrapper = document.getElementById(wrapperId);
-        wrapper.classList.toggle('open');
+        document.getElementById(wrapperId).classList.toggle('open');
     }
     
     // ==================== AUTO CAPITALIZE ====================
@@ -394,7 +412,6 @@
             this.setSelectionRange(start, end);
         });
     }
-    
     function applyAutoCapitalize() {
         document.querySelectorAll('.auto-capitalize').forEach(el => autoCapitalize(el));
     }
@@ -427,13 +444,11 @@
             return date.toLocaleDateString('id-ID', opts);
         } catch { return dateString; }
     }
-    
     function getToday() { 
         const now = new Date();
         return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
     }
     function getTodayDisplay() { return formatDateIndonesia(getToday(), false); }
-    
     function parseDate(dateString) {
         if (!dateString) return null;
         try {
@@ -448,22 +463,18 @@
             return date;
         } catch { return null; }
     }
-    
     function isToday(dateString) {
         const date = parseDate(dateString);
         if (!date) return false;
         const today = new Date();
-        return date.getFullYear() === today.getFullYear() &&
-               date.getMonth() === today.getMonth() &&
-               date.getDate() === today.getDate();
+        return date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth() && date.getDate() === today.getDate();
     }
-    
     function getMonthName(month) {
         const names = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
         return names[month - 1] || '';
     }
     
-    // ==================== API CALLS ====================
+    // ==================== API ====================
     function apiCall(action, record = null, id = null) {
         return new Promise((resolve, reject) => {
             const callbackName = "jsonpCallback_" + Date.now();
@@ -489,20 +500,137 @@
     }
     
     // ==================== LOADING ====================
-    function showLoading(message = 'Memuat data...') {
-        document.getElementById('loadingText').textContent = message;
+    function showLoading(msg = 'Memuat data...') {
+        document.getElementById('loadingText').textContent = msg;
         document.getElementById('loadingOverlay').classList.add('show');
     }
     function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
-    function showSaving(message = 'Menyimpan data...') {
-        document.getElementById('savingText').textContent = message;
+    function showSaving(msg = 'Menyimpan data...') {
+        document.getElementById('savingText').textContent = msg;
         document.getElementById('savingOverlay').classList.add('show');
     }
     function hideSaving() { document.getElementById('savingOverlay').classList.remove('show'); }
 
     // ==================== CRUD ====================
-    async function loadData() {
+    async function loadDataFromServer() {
         showLoading('Memuat data pasien...');
+        try {
+            const callbackName = "jsonpCallback_" + Date.now();
+            const script = document.createElement('script');
+            const url = `${APPS_SCRIPT_URL}?callback=${callbackName}`;
+            
+            const response = await new Promise((resolve, reject) => {
+                window[callbackName] = function(res) {
+                    delete window[callbackName];
+                    document.body.removeChild(script);
+                    resolve(res);
+                };
+                script.onerror = function() {
+                    delete window[callbackName];
+                    document.body.removeChild(script);
+                    reject(new Error("Network error"));
+                };
+                script.src = url;
+                document.body.appendChild(script);
+            });
+            
+            if (response && response.success) {
+                dataPasien = Array.isArray(response.data) 
+                    ? response.data.filter(row => row.noRm && row.noRm.toString().trim() !== '')
+                    : [];
+                dataLoaded = true;
+                applyFilter();
+            } else {
+                dataPasien = [];
+                dataLoaded = true;
+                applyFilter();
+            }
+        } catch(err) {
+            console.error("Error load:", err);
+            dataPasien = [];
+            dataLoaded = true;
+            showToast("❌ Gagal memuat data", true);
+            applyFilter();
+        } finally {
+            hideLoading();
+        }
+    }
+    
+    async function saveData(record) {
+        if (isSubmitting) return false;
+        isSubmitting = true;
+        showSaving('Menyimpan data pasien...');
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+        }
+        try {
+            const result = await apiCall("save", record);
+            if (result.success) {
+                showToast("✅ Data berhasil disimpan!");
+                await refreshData();
+                return true;
+            } else {
+                showToast("❌ " + (result.error || "Gagal simpan"), true);
+                return false;
+            }
+        } catch(err) {
+            showToast("❌ Error: " + err.message, true);
+            return false;
+        } finally {
+            isSubmitting = false;
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '➕ Simpan Data';
+            }
+            hideSaving();
+        }
+    }
+    
+    async function updateData(id, record) {
+        showSaving('Mengupdate data pasien...');
+        try {
+            const result = await apiCall("update", record, id);
+            if (result.success) {
+                showToast("✅ Data berhasil diupdate!");
+                await refreshData();
+                return true;
+            } else {
+                showToast("❌ " + (result.error || "Gagal update"), true);
+                return false;
+            }
+        } catch(err) {
+            showToast("❌ Error: " + err.message, true);
+            return false;
+        } finally {
+            hideSaving();
+        }
+    }
+    
+    async function deleteData(id) {
+        showSaving('Menghapus data pasien...');
+        try {
+            const result = await apiCall("delete", null, id);
+            if (result.success) {
+                showToast("✅ Data berhasil dihapus!");
+                await refreshData();
+                return true;
+            } else {
+                showToast("❌ " + (result.error || "Gagal hapus"), true);
+                return false;
+            }
+        } catch(err) {
+            showToast("❌ Error: " + err.message, true);
+            return false;
+        } finally {
+            hideSaving();
+        }
+    }
+    
+    // Refresh data (setelah save/update/delete) — pakai cache busting biar pasti fresh
+    async function refreshData() {
+        showLoading('Memuat data terbaru...');
         try {
             const callbackName = "jsonpCallback_" + Date.now();
             const script = document.createElement('script');
@@ -528,100 +656,11 @@
                     ? response.data.filter(row => row.noRm && row.noRm.toString().trim() !== '')
                     : [];
                 applyFilter();
-            } else {
-                dataPasien = [];
-                applyFilter();
             }
         } catch(err) {
-            console.error("Error load:", err);
-            dataPasien = [];
-            applyFilter();
-            showToast("❌ Gagal memuat data", true);
+            console.error("Error refresh:", err);
         } finally {
             hideLoading();
-        }
-    }
-    
-    async function saveData(record) {
-        if (isSubmitting) return false;
-        isSubmitting = true;
-        showSaving('Menyimpan data pasien...');
-        const submitBtn = document.getElementById('submitBtn');
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span class="spinner"></span> Menyimpan...';
-        }
-        
-        try {
-            const result = await apiCall("save", record);
-            if (result.success) {
-                showToast("✅ Data berhasil disimpan!");
-                await loadData();
-                isSubmitting = false;
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '➕ Simpan Data';
-                }
-                return true;
-            } else {
-                showToast("❌ " + (result.error || "Gagal simpan"), true);
-                isSubmitting = false;
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '➕ Simpan Data';
-                }
-                return false;
-            }
-        } catch(err) {
-            showToast("❌ Error: " + err.message, true);
-            isSubmitting = false;
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '➕ Simpan Data';
-            }
-            return false;
-        } finally {
-            hideSaving();
-        }
-    }
-    
-    async function updateData(id, record) {
-        showSaving('Mengupdate data pasien...');
-        try {
-            const result = await apiCall("update", record, id);
-            if (result.success) {
-                showToast("✅ Data berhasil diupdate!");
-                await loadData();
-                return true;
-            } else {
-                showToast("❌ " + (result.error || "Gagal update"), true);
-                return false;
-            }
-        } catch(err) {
-            showToast("❌ Error: " + err.message, true);
-            return false;
-        } finally {
-            hideSaving();
-        }
-    }
-    
-    async function deleteData(id) {
-        showSaving('Menghapus data pasien...');
-        try {
-            const result = await apiCall("delete", null, id);
-            if (result.success) {
-                showToast("✅ Data berhasil dihapus!");
-                await loadData();
-                return true;
-            } else {
-                showToast("❌ " + (result.error || "Gagal hapus"), true);
-                return false;
-            }
-        } catch(err) {
-            showToast("❌ Error: " + err.message, true);
-            return false;
-        } finally {
-            hideSaving();
         }
     }
     
@@ -656,8 +695,10 @@
         }
     }
     
-    // ==================== FILTER & SEARCH ====================
+    // ==================== FILTER ====================
     function applyFilter() {
+        if (!dataLoaded) return;
+        
         let data = [...dataPasien];
         if (searchQuery.trim()) {
             const query = searchQuery.trim().toLowerCase();
@@ -726,7 +767,8 @@
         else if (periode === 'Tanggal') tanggalFilter.style.display = 'flex';
         else if (periode === 'Rentang Tanggal') rangeFilter.style.display = 'flex';
         
-        applyFilter();
+        // Re-filter otomatis kalau data udah ada
+        if (dataLoaded) applyFilter();
     }
     
     function updateFilterInfo() {
@@ -772,14 +814,38 @@
         searchQuery = '';
         applyFilter();
     }
-       
+    
+    // ==================== TOMBOL TAMPILKAN ====================
+    async function handleTampilkan() {
+        if (dataLoaded) {
+            // Kalau udah pernah load, tinggal re-filter (instan)
+            applyFilter();
+            showToast('✅ Data dimuat ulang', false, true);
+        } else {
+            // Load pertama
+            await loadDataFromServer();
+            if (dataLoaded) showToast(`✅ Berhasil memuat ${dataPasien.length} data`, false, true);
+        }
+    }
+    
+    // ==================== PER PAGE ====================
+    function changePerPage(value) {
+        itemsPerPage = value === 'all' ? filteredData.length || 1 : parseInt(value);
+        currentPage = 1;
+        renderTable();
+    }
+    
     // ==================== PAGINATION ====================
     function getCurrentPageData() {
-        const start = (currentPage - 1) * ITEMS_PER_PAGE;
-        const end = start + ITEMS_PER_PAGE;
+        if (itemsPerPage >= filteredData.length) return filteredData;
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
         return filteredData.slice(start, end);
     }
-    function getTotalPages() { return Math.ceil(filteredData.length / ITEMS_PER_PAGE); }
+    function getTotalPages() { 
+        if (itemsPerPage >= filteredData.length) return 1;
+        return Math.ceil(filteredData.length / itemsPerPage); 
+    }
     function goToPage(page) {
         if (page < 1 || page > getTotalPages()) return;
         currentPage = page;
@@ -794,10 +860,21 @@
         const total = document.getElementById('total');
         if (!container) return;
         
-        const pageData = getCurrentPageData();
-        const totalPages = getTotalPages();
         if (total) total.textContent = filteredData.length;
         
+        // === BELUM LOAD ===
+        if (!dataLoaded) {
+            container.innerHTML = `
+                <div class="empty-placeholder">
+                    <div class="icon">🔍</div>
+                    <h4>Data Belum Dimuat</h4>
+                    <p>Atur filter di atas, lalu klik tombol <strong>"🔍 Tampilkan"</strong> untuk memuat data pasien.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // === UDAH LOAD TAPI KOSONG ===
         if (filteredData.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
@@ -809,8 +886,13 @@
             return;
         }
         
+        // === RENDER TABLE ===
+        const pageData = getCurrentPageData();
+        const totalPages = getTotalPages();
+        
         let html = `<div class="table-wrapper"><div class="table-scroll"><table>
             <thead><tr>
+                <th style="text-align:center;">Aksi</th>
                 <th>#</th>
                 <th>No. RM</th>
                 <th>Nama</th>
@@ -820,21 +902,11 @@
                 <th>Keterangan</th>
                 <th>Petugas</th>
                 <th>Tgl Input</th>
-                <th style="text-align:center;">Aksi</th>
             </tr></thead><tbody>`;
         
         pageData.forEach((item, i) => {
-            const globalIndex = (currentPage - 1) * ITEMS_PER_PAGE + i + 1;
+            const globalIndex = itemsPerPage >= filteredData.length ? i + 1 : (currentPage - 1) * itemsPerPage + i + 1;
             html += `<tr>
-                <td>${globalIndex}</td>
-                <td><strong>${item.noRm || ''}</strong></td>
-                <td>${item.namaPasien || ''}</td>
-                <td>${item.diagnosaAkhir || ''}</td>
-                <td>${item.alamat || '-'}</td>
-                <td class="text-nowrap">${formatDateIndonesia(item.kunjunganTerakhir, false)}</td>
-                <td>${item.keterangan || '-'}</td>
-                <td><span class="badge">${item.petugasScan || '-'}</span></td>
-                <td class="text-muted text-nowrap">${formatDateIndonesia(item.tglInput, true)}</td>
                 <td style="text-align:center;">
                     <div class="action-dropdown">
                         <button class="action-btn" onclick="toggleDropdown('${item.id}')">⚙️</button>
@@ -844,14 +916,37 @@
                         </div>
                     </div>
                 </td>
+                <td>${globalIndex}</td>
+                <td><strong>${item.noRm || ''}</strong></td>
+                <td>${item.namaPasien || ''}</td>
+                <td>${item.diagnosaAkhir || ''}</td>
+                <td>${item.alamat || '-'}</td>
+                <td class="text-nowrap">${formatDateIndonesia(item.kunjunganTerakhir, false)}</td>
+                <td>${item.keterangan || '-'}</td>
+                <td><span class="badge">${item.petugasScan || '-'}</span></td>
+                <td class="text-muted text-nowrap">${formatDateIndonesia(item.tglInput, true)}</td>
             </tr>`;
         });
         
         html += '</tbody></table></div></div>';
         
+        // Pagination info & controls
+        const startShow = itemsPerPage >= filteredData.length ? 1 : (currentPage - 1) * itemsPerPage + 1;
+        const endShow = itemsPerPage >= filteredData.length ? filteredData.length : Math.min(currentPage * itemsPerPage, filteredData.length);
+        
         html += `<div class="pagination">
-            <div class="info">
-                Menampilkan ${(currentPage - 1) * ITEMS_PER_PAGE + 1} - ${Math.min(currentPage * ITEMS_PER_PAGE, filteredData.length)} dari ${filteredData.length} data
+            <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
+                <div class="info">
+                    Menampilkan ${startShow} - ${endShow} dari ${filteredData.length} data
+                </div>
+                <div class="per-page-select">
+                    <label>Tampilkan:</label>
+                    <select onchange="changePerPage(this.value)">
+                        <option value="50" ${itemsPerPage === 50 ? 'selected' : ''}>50</option>
+                        <option value="100" ${itemsPerPage === 100 ? 'selected' : ''}>100</option>
+                        <option value="all" ${itemsPerPage >= filteredData.length ? 'selected' : ''}>Semua</option>
+                    </select>
+                </div>
             </div>
             <div class="pages">
                 <button onclick="goToPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>◀</button>
@@ -865,6 +960,7 @@
     
     function generatePageButtons() {
         const totalPages = getTotalPages();
+        if (totalPages <= 1) return '';
         let buttons = '';
         const maxButtons = 7;
         let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
@@ -915,7 +1011,6 @@
         setTimeout(() => { applyAutoCapitalize(); }, 200);
     }
     function closeEditModal() { document.getElementById('editModal').classList.remove('show'); }
-    
     function openDeleteModal(id) {
         const item = dataPasien.find(d => d.id === id);
         if (!item) return;
@@ -955,29 +1050,19 @@
             showToast("⚠️ Lengkapi field bertanda *", true);
             return;
         }
-        const data = {
-            noRm, namaPasien, diagnosaAkhir: diagnosa,
-            alamat, kunjunganTerakhir: kunjungan,
-            keterangan, petugasScan: currentUser.fullName
-        };
+        const data = { noRm, namaPasien, diagnosaAkhir: diagnosa, alamat, kunjunganTerakhir: kunjungan, keterangan, petugasScan: currentUser.fullName };
         const success = await updateData(id, data);
         if (success) closeEditModal();
     }
     
     // ==================== EXPORT EXCEL ====================
     function exportExcel() {
-        if (filteredData.length === 0) {
-            showToast("⚠️ Tidak ada data untuk diexport!", true);
-            return;
-        }
-        const excelData = [];
-        excelData.push(['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']);
+        if (!dataLoaded) { showToast("⚠️ Klik 'Tampilkan' dulu untuk memuat data!", true); return; }
+        if (filteredData.length === 0) { showToast("⚠️ Tidak ada data untuk diexport!", true); return; }
+        
+        const excelData = [['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']];
         filteredData.forEach((item, index) => {
-            excelData.push([
-                index + 1, item.noRm || '', item.namaPasien || '', item.diagnosaAkhir || '',
-                item.alamat || '', item.kunjunganTerakhir || '', item.keterangan || '',
-                item.petugasScan || '', item.tglInput || ''
-            ]);
+            excelData.push([index + 1, item.noRm || '', item.namaPasien || '', item.diagnosaAkhir || '', item.alamat || '', item.kunjunganTerakhir || '', item.keterangan || '', item.petugasScan || '', item.tglInput || '']);
         });
         const wb = XLSX.utils.book_new();
         const ws = XLSX.utils.aoa_to_sheet(excelData);
@@ -991,18 +1076,12 @@
     }
 
     function exportAllData() {
-        if (dataPasien.length === 0) {
-            showToast("⚠️ Tidak ada data untuk diexport!", true);
-            return;
-        }
-        const excelData = [];
-        excelData.push(['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']);
+        if (!dataLoaded) { showToast("⚠️ Klik 'Tampilkan' dulu untuk memuat data!", true); return; }
+        if (dataPasien.length === 0) { showToast("⚠️ Tidak ada data untuk diexport!", true); return; }
+        
+        const excelData = [['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']];
         dataPasien.forEach((item, index) => {
-            excelData.push([
-                index + 1, item.noRm || '', item.namaPasien || '', item.diagnosaAkhir || '',
-                item.alamat || '', item.kunjunganTerakhir || '', item.keterangan || '',
-                item.petugasScan || '', item.tglInput || ''
-            ]);
+            excelData.push([index + 1, item.noRm || '', item.namaPasien || '', item.diagnosaAkhir || '', item.alamat || '', item.kunjunganTerakhir || '', item.keterangan || '', item.petugasScan || '', item.tglInput || '']);
         });
         const wb = XLSX.utils.book_new();
         const ws = XLSX.utils.aoa_to_sheet(excelData);
@@ -1091,7 +1170,7 @@
 
                     <div class="filter-group" id="monthFilter" style="display:none;min-width:120px;">
                         <label>Pilih Bulan</label>
-                        <select id="filterMonth" onchange="applyFilter()">
+                        <select id="filterMonth" onchange="if(dataLoaded)applyFilter()">
                             <option value="">-- Pilih --</option>
                             <option value="01">Januari</option>
                             <option value="02">Februari</option>
@@ -1110,26 +1189,27 @@
 
                     <div class="filter-group" id="tanggalFilter" style="display:none;min-width:150px;">
                         <label>Pilih Tanggal</label>
-                        <input type="date" id="filterTanggalSingle" onchange="applyFilter()">
+                        <input type="date" id="filterTanggalSingle" onchange="if(dataLoaded)applyFilter()">
                     </div>
 
                     <div class="filter-group" id="rangeFilter" style="display:none;min-width:200px;">
                         <label>Rentang Tanggal</label>
                         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                            <input type="date" id="filterStart" onchange="applyFilter()" style="flex:1;min-width:100px;">
+                            <input type="date" id="filterStart" onchange="if(dataLoaded)applyFilter()" style="flex:1;min-width:100px;">
                             <span style="display:flex;align-items:center;color:var(--gray-400);font-size:0.8rem;">s/d</span>
-                            <input type="date" id="filterEnd" onchange="applyFilter()" style="flex:1;min-width:100px;">
+                            <input type="date" id="filterEnd" onchange="if(dataLoaded)applyFilter()" style="flex:1;min-width:100px;">
                         </div>
                     </div>
 
                     <div class="filter-actions">
+                        <button class="btn-filter btn-tampilkan" onclick="handleTampilkan()">🔍 Tampilkan</button>
                         <button class="btn-filter btn-filter-outline" onclick="resetFilter()">↺ Reset</button>
                         <button class="btn-filter btn-filter-success" onclick="exportExcel()">📊 Export Excel</button>
                         <button class="btn-filter btn-filter-outline" onclick="exportAllData()" style="border-color:var(--primary-blue);color:var(--primary-blue);">📊 Export Semua</button>
                     </div>
                 </div>
                 
-                <div id="filterInfo" class="filter-info"></div>
+                <div id="filterInfo" class="filter-info" style="display:none;"></div>
                 
                 <div id="tableContainer"></div>
             </div>
@@ -1197,13 +1277,9 @@
             }
             const existingData = dataPasien.filter(item => item.noRm === noRm);
             if (existingData.length > 0) {
-                showToast(`ℹ️ Pasien ini sudah memiliki ${existingData.length} data kunjungan sebelumnya. Data baru akan ditambahkan.`, false, true);
+                showToast(`ℹ️ Pasien ini sudah memiliki ${existingData.length} data kunjungan sebelumnya.`, false, true);
             }
-            const data = {
-                noRm, namaPasien, diagnosaAkhir: diagnosa,
-                alamat, kunjunganTerakhir: kunjungan,
-                keterangan, petugasScan: currentUser.fullName
-            };
+            const data = { noRm, namaPasien, diagnosaAkhir: diagnosa, alamat, kunjunganTerakhir: kunjungan, keterangan, petugasScan: currentUser.fullName };
             const success = await saveData(data);
             if (success) {
                 document.getElementById('formPasien').reset();
@@ -1216,8 +1292,9 @@
         
         setTimeout(() => { applyAutoCapitalize(); }, 200);
         document.getElementById('noRm').focus();
-        toggleFilterInputs();
-        loadData();
+        
+        // Render placeholder awal (belum load)
+        renderTable();
     }
     
     // ========== CLOSE MODALS ON OVERLAY CLICK ==========
