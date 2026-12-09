@@ -5,15 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arsip Pasien</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* ========== ROOT VARIABLES ========== */
         :root {
-            --primary: #1a3a5c;
-            --primary-light: #2c5f7e;
-            --primary-dark: #0f2842;
-            --secondary: #27ae60;
-            --danger: #e74c3c;
-            --warning: #f39c12;
+            --primary: #1355b6;
+            --primary-light: #2b7cd3;
+            --primary-dark: #0e4394;
+            --secondary: #28a745;
+            --danger: #dc3545;
+            --warning: #fd7e14;
             --gray-50: #f8fafc;
             --gray-100: #eef2f7;
             --gray-200: #e2e8f0;
@@ -40,7 +41,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
+            background: linear-gradient(135deg, #f4f7fb 0%, #e2e8f0 100%);
             min-height: 100vh;
             padding: 2rem;
         }
@@ -88,9 +89,7 @@
             align-items: center;
             gap: 0.75rem;
         }
-        .card-title .icon {
-            font-size: 1.75rem;
-        }
+        .card-title .icon { font-size: 1.75rem; }
         .card-title .badge-count {
             font-size: 0.75rem;
             background: var(--gray-200);
@@ -111,638 +110,262 @@
             border: 1px solid var(--gray-200);
         }
         .user-info .avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            font-size: 0.9rem;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--primary); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600; font-size: 0.9rem;
         }
-        .user-info .name {
-            font-weight: 500;
-            color: var(--gray-700);
-            font-size: 0.9rem;
-        }
-        .user-info .logout-btn {
-            background: var(--gray-200);
-            border: none;
-            padding: 6px 18px;
-            border-radius: 40px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.8rem;
-            color: var(--gray-600);
+        .user-info .name { font-weight: 500; color: var(--gray-700); font-size: 0.9rem; }
+        .btn-dashboard {
+            background: var(--gray-200); border: none; padding: 6px 18px;
+            border-radius: 40px; cursor: pointer; font-weight: 600;
+            font-size: 0.8rem; color: var(--gray-600); text-decoration: none;
             transition: var(--transition);
         }
-        .user-info .logout-btn:hover {
-            background: var(--danger);
-            color: white;
-        }
+        .btn-dashboard:hover { background: var(--gray-300); }
 
         /* ========== FORM ========== */
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
-        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
         .full { grid-column: span 2; }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-            position: relative;
-        }
-        .form-group label {
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: var(--gray-700);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .form-group label .required {
-            color: var(--danger);
-            font-weight: 700;
-        }
+        .form-group { display: flex; flex-direction: column; gap: 0.35rem; position: relative; }
+        .form-group label { font-weight: 600; font-size: 0.85rem; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
+        .form-group label .required { color: var(--danger); font-weight: 700; }
 
         .form-control {
-            padding: 10px 14px;
-            border: 2px solid var(--gray-200);
-            border-radius: var(--radius-sm);
-            font-size: 0.95rem;
-            transition: var(--transition);
-            background: white;
-            color: var(--gray-800);
-            width: 100%;
+            padding: 10px 14px; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm); font-size: 0.95rem;
+            transition: var(--transition); background: white;
+            color: var(--gray-800); width: 100%;
         }
         .form-control:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 4px rgba(44, 95, 126, 0.12);
+            outline: none; border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(19, 85, 182, 0.12);
         }
-        .form-control::placeholder {
-            color: var(--gray-400);
-        }
-        .form-control:disabled {
-            background: var(--gray-50);
-            color: var(--gray-500);
-        }
-        textarea.form-control {
-            resize: vertical;
-            min-height: 60px;
-        }
+        textarea.form-control { resize: vertical; min-height: 60px; }
 
         .auto-fill-badge {
-            position: absolute;
-            right: 10px;
-            top: 32px;
-            background: var(--secondary);
-            color: white;
-            font-size: 0.6rem;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-weight: 600;
-            display: none;
-            animation: fadeIn 0.3s ease;
+            position: absolute; right: 10px; top: 32px;
+            background: var(--secondary); color: white;
+            font-size: 0.6rem; padding: 2px 10px; border-radius: 20px;
+            font-weight: 600; display: none; animation: fadeIn 0.3s ease;
         }
         .auto-fill-badge.show { display: block; }
 
         .duplicate-warning {
-            color: var(--warning);
-            font-size: 0.8rem;
-            margin-top: 4px;
-            display: none;
-            align-items: center;
-            gap: 4px;
+            color: var(--warning); font-size: 0.8rem; margin-top: 4px;
+            display: none; align-items: center; gap: 4px;
         }
         .duplicate-warning.show { display: flex; }
 
-        .form-actions {
-            margin-top: 1.5rem;
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        /* ========== AUTO CAPITALIZE ========== */
-        .auto-capitalize {
-            text-transform: uppercase;
-        }
+        .form-actions { margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        .auto-capitalize { text-transform: uppercase; }
 
         /* ========== FILTER & SEARCH ========== */
         .filter-section {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            padding: 1.25rem;
-            background: var(--gray-50);
-            border-radius: var(--radius-sm);
+            display: flex; flex-wrap: wrap; align-items: flex-end;
+            gap: 1rem; margin-bottom: 1.5rem; padding: 1.25rem;
+            background: var(--gray-50); border-radius: var(--radius-sm);
             border: 1px solid var(--gray-200);
         }
         .filter-section .filter-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-            flex: 1;
-            min-width: 150px;
+            display: flex; flex-direction: column; gap: 0.35rem;
+            flex: 1; min-width: 150px;
         }
-        .filter-section .filter-group label {
-            font-weight: 600;
-            font-size: 0.8rem;
-            color: var(--gray-600);
-        }
+        .filter-section .filter-group label { font-weight: 600; font-size: 0.8rem; color: var(--gray-600); }
         .filter-section .filter-group input,
         .filter-section .filter-group select {
-            padding: 8px 12px;
-            border: 2px solid var(--gray-200);
-            border-radius: var(--radius-sm);
-            font-size: 0.9rem;
-            transition: var(--transition);
-            background: white;
+            padding: 8px 12px; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm); font-size: 0.9rem;
+            transition: var(--transition); background: white;
         }
         .filter-section .filter-group input:focus,
         .filter-section .filter-group select:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(44, 95, 126, 0.1);
+            outline: none; border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(19, 85, 182, 0.1);
         }
         .filter-section .filter-actions {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .btn-filter {
-            padding: 8px 20px;
-            border: none;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            background: var(--primary);
-            color: white;
-            white-space: nowrap;
-        }
-        .btn-filter:hover {
-            background: var(--primary-dark);
-            box-shadow: 0 4px 12px rgba(26, 58, 92, 0.3);
-        }
-        .btn-filter-outline {
-            background: transparent;
-            color: var(--gray-600);
-            border: 2px solid var(--gray-200);
-        }
-        .btn-filter-outline:hover {
-            background: var(--gray-100);
-        }
-        .btn-filter-success {
-            background: var(--secondary);
-            color: white;
-        }
-        .btn-filter-success:hover {
-            background: #1e8449;
-            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+            display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;
         }
 
         /* ========== SEARCH BAR ========== */
-        .search-bar {
-            display: flex;
-            gap: 0.75rem;
-            flex: 2;
-            min-width: 200px;
-        }
+        .search-bar { display: flex; gap: 0.75rem; flex: 2; min-width: 200px; }
         .search-bar input {
-            flex: 1;
-            padding: 8px 14px;
-            border: 2px solid var(--gray-200);
-            border-radius: var(--radius-sm);
-            font-size: 0.9rem;
-            transition: var(--transition);
-            background: white;
+            flex: 1; padding: 8px 14px; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm); font-size: 0.9rem;
+            transition: var(--transition); background: white;
         }
         .search-bar input:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(44, 95, 126, 0.1);
+            outline: none; border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(19, 85, 182, 0.1);
         }
 
         /* ========== BUTTONS ========== */
         .btn {
-            padding: 10px 28px;
-            border: none;
-            border-radius: 40px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            padding: 10px 28px; border: none; border-radius: 40px;
+            cursor: pointer; font-weight: 600; font-size: 0.9rem;
+            transition: var(--transition); display: inline-flex;
+            align-items: center; gap: 8px;
         }
         .btn:active { transform: scale(0.97); }
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-primary { background: var(--primary); color: white; }
         .btn-primary:hover:not(:disabled) {
             background: var(--primary-dark);
-            box-shadow: 0 4px 16px rgba(26, 58, 92, 0.3);
+            box-shadow: 0 4px 16px rgba(19, 85, 182, 0.3);
             transform: translateY(-2px);
         }
-
-        .btn-success {
-            background: var(--secondary);
-            color: white;
-        }
+        .btn-success { background: var(--secondary); color: white; }
         .btn-success:hover:not(:disabled) {
             background: #1e8449;
             box-shadow: 0 4px 16px rgba(39, 174, 96, 0.3);
             transform: translateY(-2px);
         }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
+        .btn-danger { background: var(--danger); color: white; }
         .btn-danger:hover:not(:disabled) {
             background: #c0392b;
             box-shadow: 0 4px 16px rgba(231, 76, 60, 0.3);
             transform: translateY(-2px);
         }
+        .btn-outline { background: transparent; color: var(--gray-600); border: 2px solid var(--gray-200); }
+        .btn-outline:hover:not(:disabled) { background: var(--gray-50); border-color: var(--gray-300); }
 
-        .btn-outline {
-            background: transparent;
-            color: var(--gray-600);
-            border: 2px solid var(--gray-200);
+        .btn-filter {
+            padding: 8px 20px; border: none; border-radius: var(--radius-sm);
+            cursor: pointer; font-weight: 600; font-size: 0.85rem;
+            transition: var(--transition); background: var(--primary);
+            color: white; white-space: nowrap;
         }
-        .btn-outline:hover:not(:disabled) {
-            background: var(--gray-50);
-            border-color: var(--gray-300);
-        }
-
-        .btn-sm {
-            padding: 6px 16px;
-            font-size: 0.8rem;
-        }
+        .btn-filter:hover { background: var(--primary-dark); box-shadow: 0 4px 12px rgba(19, 85, 182, 0.3); }
+        .btn-filter-outline { background: transparent; color: var(--gray-600); border: 2px solid var(--gray-200); }
+        .btn-filter-outline:hover { background: var(--gray-100); }
+        .btn-filter-success { background: var(--secondary); color: white; }
+        .btn-filter-success:hover { background: #1e8449; box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3); }
 
         /* ========== TABLE ========== */
-        .table-wrapper {
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--gray-200);
-            overflow: hidden;
-        }
-
-        .table-scroll {
-            max-height: 450px;
-            overflow-y: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
-
-        thead {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
+        .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
+        .table-scroll { max-height: 450px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        thead { position: sticky; top: 0; z-index: 10; }
         th {
-            background: var(--gray-50);
-            color: var(--gray-600);
-            font-weight: 600;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 12px 14px;
-            text-align: left;
-            border-bottom: 2px solid var(--gray-200);
+            background: var(--gray-50); color: var(--gray-600); font-weight: 600;
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;
+            padding: 12px 14px; text-align: left; border-bottom: 2px solid var(--gray-200);
         }
-
         td {
-            padding: 11px 14px;
-            border-bottom: 1px solid var(--gray-100);
-            color: var(--gray-700);
-            vertical-align: middle;
+            padding: 11px 14px; border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-700); vertical-align: middle;
         }
-
         tr:last-child td { border-bottom: none; }
         tr:hover td { background: var(--gray-50); }
-
         .badge {
-            background: #e8f0fe;
-            color: var(--primary-light);
-            padding: 2px 12px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            white-space: nowrap;
+            background: #e6f0fa; color: var(--primary);
+            padding: 2px 12px; border-radius: 20px;
+            font-size: 0.7rem; font-weight: 600; white-space: nowrap;
         }
-
-        .text-muted {
-            color: var(--gray-400);
-            font-size: 0.8rem;
-        }
-
+        .text-muted { color: var(--gray-400); font-size: 0.8rem; }
         .text-nowrap { white-space: nowrap; }
 
-        /* ========== LOADING OVERLAY ========== */
+        /* ========== LOADING ========== */
         .loading-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.6);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 1.5rem;
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+            z-index: 9999; justify-content: center; align-items: center;
+            flex-direction: column; gap: 1.5rem;
         }
-        .loading-overlay.show {
-            display: flex;
-            animation: fadeIn 0.3s ease;
-        }
-
+        .loading-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
         .loading-spinner {
-            width: 60px;
-            height: 60px;
+            width: 60px; height: 60px;
             border: 4px solid rgba(255,255,255,0.2);
             border-top: 4px solid #ffffff;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+            border-radius: 50%; animation: spin 0.8s linear infinite;
         }
-
-        .loading-text {
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-
+        .loading-text { color: white; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.5px; }
         .loading-progress {
-            width: 200px;
-            height: 4px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            overflow: hidden;
+            width: 200px; height: 4px; background: rgba(255,255,255,0.2);
+            border-radius: 10px; overflow: hidden;
         }
         .loading-progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #27ae60, #2ecc71);
-            border-radius: 10px;
-            width: 0%;
-            animation: progressAnim 1.5s ease-in-out infinite;
+            height: 100%; background: linear-gradient(90deg, #1355b6, #2b7cd3);
+            border-radius: 10px; width: 0%; animation: progressAnim 1.5s ease-in-out infinite;
         }
-        @keyframes progressAnim {
-            0% { width: 0%; }
-            50% { width: 70%; }
-            100% { width: 100%; }
-        }
+        @keyframes progressAnim { 0% { width: 0%; } 50% { width: 70%; } 100% { width: 100%; } }
 
-        /* ========== SAVING OVERLAY ========== */
-        .saving-overlay {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--primary);
-            color: white;
-            padding: 14px 24px;
-            border-radius: 12px;
-            display: none;
-            align-items: center;
-            gap: 12px;
-            box-shadow: var(--shadow-lg);
-            z-index: 9998;
-            animation: slideUp 0.3s ease;
-        }
-        .saving-overlay.show { display: flex; }
-
-        .saving-overlay .spinner-small {
-            width: 20px;
-            height: 20px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top: 2px solid white;
-            border-radius: 50%;
-            animation: spin 0.7s linear infinite;
-        }
         /* ========== PAGINATION ========== */
         .pagination {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            padding: 1rem 0 0 0;
-            border-top: 1px solid var(--gray-200);
-            margin-top: 1rem;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem; padding: 1rem 0 0 0;
+            border-top: 1px solid var(--gray-200); margin-top: 1rem;
         }
-        .pagination .info {
-            color: var(--gray-500);
-            font-size: 0.85rem;
-        }
-        .pagination .pages {
-            display: flex;
-            gap: 0.3rem;
-            flex-wrap: wrap;
-        }
+        .pagination .info { color: var(--gray-500); font-size: 0.85rem; }
+        .pagination .pages { display: flex; gap: 0.3rem; flex-wrap: wrap; }
         .pagination .pages button {
-            padding: 6px 14px;
-            border: 2px solid var(--gray-200);
-            border-radius: var(--radius-sm);
-            background: white;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            color: var(--gray-600);
+            padding: 6px 14px; border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm); background: white;
+            cursor: pointer; font-weight: 600; font-size: 0.85rem;
+            transition: var(--transition); color: var(--gray-600);
         }
-        .pagination .pages button:hover:not(.active):not(:disabled) {
-            background: var(--gray-50);
-            border-color: var(--gray-300);
-        }
-        .pagination .pages button.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-        .pagination .pages button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
+        .pagination .pages button:hover:not(.active):not(:disabled) { background: var(--gray-50); border-color: var(--gray-300); }
+        .pagination .pages button.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .pagination .pages button:disabled { opacity: 0.4; cursor: not-allowed; }
 
         /* ========== EMPTY STATE ========== */
-        .empty-state {
-            text-align: center;
-            padding: 4rem 1rem;
-        }
-        .empty-state .icon {
-            font-size: 4rem;
-            margin-bottom: 0.75rem;
-            opacity: 0.6;
-        }
-        .empty-state h4 {
-            color: var(--gray-600);
-            font-size: 1.1rem;
-            margin-bottom: 0.25rem;
-        }
-        .empty-state p {
-            color: var(--gray-400);
-            font-size: 0.9rem;
-        }
+        .empty-state { text-align: center; padding: 4rem 1rem; }
+        .empty-state .icon { font-size: 4rem; margin-bottom: 0.75rem; opacity: 0.6; }
+        .empty-state h4 { color: var(--gray-600); font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .empty-state p { color: var(--gray-400); font-size: 0.9rem; }
 
-        /* ========== DROPDOWN ========== */
-        .action-dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
+        /* ========== DROPDOWN AKSI ========== */
+        .action-dropdown { position: relative; display: inline-block; }
         .action-btn {
-            background: var(--gray-100);
-            border: none;
-            padding: 4px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            color: var(--gray-600);
+            background: var(--gray-100); border: none; padding: 4px 14px;
+            border-radius: 20px; cursor: pointer; font-size: 0.85rem;
+            transition: var(--transition); color: var(--gray-600);
         }
-        .action-btn:hover {
-            background: var(--gray-200);
-        }
-
+        .action-btn:hover { background: var(--gray-200); }
         .dropdown-content {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: calc(100% + 6px);
-            background: white;
-            min-width: 140px;
-            box-shadow: var(--shadow-lg);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            z-index: 20;
+            display: none; position: absolute; right: 0; top: calc(100% + 6px);
+            background: white; min-width: 140px; box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-sm); overflow: hidden; z-index: 20;
             border: 1px solid var(--gray-200);
         }
         .dropdown-content.show { display: block; animation: fadeSlideDown 0.2s ease; }
-
-        @keyframes fadeSlideDown {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
         .dropdown-content button {
-            width: 100%;
-            padding: 10px 16px;
-            border: none;
-            background: none;
-            text-align: left;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            width: 100%; padding: 10px 16px; border: none; background: none;
+            text-align: left; cursor: pointer; font-size: 0.85rem;
+            transition: var(--transition); display: flex; align-items: center; gap: 8px;
         }
-        .dropdown-content button:hover {
-            background: var(--gray-50);
-        }
+        .dropdown-content button:hover { background: var(--gray-50); }
         .dropdown-content .edit-btn { color: var(--primary-light); }
         .dropdown-content .delete-btn { color: var(--danger); }
-        .dropdown-content .edit-btn:hover { background: #e8f0fe; }
-        .dropdown-content .delete-btn:hover { background: #fde8e8; }
+        .dropdown-content .edit-btn:hover { background: #e6f0fa; }
+        .dropdown-content .delete-btn:hover { background: #fce8e8; }
 
         /* ========== MODAL ========== */
         .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+            z-index: 1000; justify-content: center; align-items: center; padding: 1rem;
         }
         .modal-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         .modal {
-            background: white;
-            border-radius: var(--radius);
-            padding: 2rem;
-            max-width: 520px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: slideUp 0.3s ease;
-            box-shadow: var(--shadow-xl);
+            background: white; border-radius: var(--radius); padding: 2rem;
+            max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;
+            animation: slideUp 0.3s ease; box-shadow: var(--shadow-xl);
         }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        .modal-header h3 {
-            font-size: 1.25rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .modal-header h3 { font-size: 1.25rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
         .modal-close {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--gray-400);
-            transition: var(--transition);
-            padding: 4px 8px;
-            border-radius: 8px;
+            background: none; border: none; font-size: 1.5rem; cursor: pointer;
+            color: var(--gray-400); transition: var(--transition);
+            padding: 4px 8px; border-radius: 8px;
         }
-        .modal-close:hover {
-            color: var(--gray-600);
-            background: var(--gray-100);
-        }
-
+        .modal-close:hover { color: var(--gray-600); background: var(--gray-100); }
         .modal .form-group { margin-bottom: 1rem; }
+        .modal .btn-group { display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; }
 
-        .modal .btn-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 1.5rem;
-            justify-content: flex-end;
-        }
-
-        /* ========== CONFIRM MODAL ========== */
         .confirm-box { text-align: center; padding: 0.5rem 0; }
         .confirm-box .icon { font-size: 4rem; margin-bottom: 0.5rem; }
         .confirm-box h3 { color: var(--gray-800); margin-bottom: 0.5rem; }
@@ -752,116 +375,30 @@
 
         /* ========== TOAST ========== */
         .toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
+            position: fixed; bottom: 30px; left: 50%;
             transform: translateX(-50%) translateY(20px);
-            background: var(--gray-800);
-            color: white;
-            padding: 12px 32px;
-            border-radius: 60px;
-            display: none;
-            z-index: 9999;
-            font-weight: 500;
-            font-size: 0.9rem;
-            box-shadow: var(--shadow-lg);
-            opacity: 0;
-            transition: all 0.4s ease;
+            background: var(--gray-800); color: white; padding: 12px 32px;
+            border-radius: 60px; display: none; z-index: 9999;
+            font-weight: 500; font-size: 0.9rem;
+            box-shadow: var(--shadow-lg); opacity: 0; transition: all 0.4s ease;
         }
-        .toast.show {
-            display: block;
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+        .toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
         .toast.error { background: var(--danger); }
         .toast.info { background: var(--primary); }
 
         /* ========== SPINNER ========== */
         .spinner {
-            display: inline-block;
-            width: 18px;
-            height: 18px;
+            display: inline-block; width: 18px; height: 18px;
             border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 0.7s linear infinite;
-            vertical-align: middle;
-            margin-right: 8px;
+            border-top-color: white; border-radius: 50%;
+            animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 8px;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ========== LOGIN ========== */
-        .login-wrapper {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #1a3a5c 0%, #2c5f7e 100%);
-            padding: 1rem;
-        }
-
-        .login-box {
-            background: white;
-            padding: 2.5rem;
-            border-radius: var(--radius);
-            max-width: 400px;
-            width: 100%;
-            box-shadow: var(--shadow-xl);
-        }
-
-        .login-box .logo {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-        .login-box .logo .icon {
-            font-size: 3rem;
-        }
-        .login-box .logo h2 {
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-top: 0.5rem;
-        }
-        .login-box .logo p {
-            color: var(--gray-500);
-            font-size: 0.9rem;
-        }
-
-        .login-box .form-group { margin-bottom: 1rem; }
-        .login-box .form-group label { font-size: 0.85rem; }
-
-        .login-box .btn {
-            width: 100%;
-            justify-content: center;
-            padding: 12px;
-            margin-top: 0.5rem;
-        }
-
-        .login-box .hint {
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--gray-400);
-            margin-top: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--gray-100);
-        }
-        .login-box .hint strong { color: var(--gray-600); }
-
-        .login-error {
-            color: var(--danger);
-            text-align: center;
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
-            min-height: 24px;
-        }
-
         .filter-info {
-            font-size: 0.85rem;
-            color: var(--gray-500);
-            padding: 8px 12px;
-            background: white;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--gray-200);
-            margin-bottom: 1rem;
+            font-size: 0.85rem; color: var(--gray-500); padding: 8px 12px;
+            background: white; border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200); margin-bottom: 1rem;
         }
 
         /* ========== RESPONSIVE ========== */
@@ -869,7 +406,6 @@
             .form-grid { grid-template-columns: 1fr 1fr; }
             .full { grid-column: span 2; }
         }
-
         @media (max-width: 768px) {
             body { padding: 1rem; }
             .card { padding: 1.25rem; }
@@ -880,7 +416,6 @@
             table { font-size: 0.78rem; }
             th, td { padding: 8px 10px; }
             .modal { padding: 1.5rem; }
-            .login-box { padding: 1.5rem; }
             .toast { font-size: 0.8rem; padding: 10px 20px; max-width: 90%; }
             .filter-section { flex-direction: column; align-items: stretch; }
             .filter-section .filter-actions { flex-wrap: wrap; }
@@ -889,7 +424,6 @@
             .pagination .pages { justify-content: center; }
             .auto-fill-badge { top: 28px; right: 8px; font-size: 0.5rem; padding: 1px 8px; }
         }
-
         @media (max-width: 480px) {
             .user-info .name { display: none; }
             .card-title { font-size: 1.15rem; }
@@ -902,19 +436,16 @@
 <div class="loading-overlay" id="loadingOverlay">
     <div class="loading-spinner"></div>
     <div class="loading-text" id="loadingText">Memuat data...</div>
-    <div class="loading-progress">
-        <div class="loading-progress-bar"></div>
-    </div>
+    <div class="loading-progress"><div class="loading-progress-bar"></div></div>
 </div>
 
 <!-- Saving Overlay -->
 <div class="loading-overlay" id="savingOverlay">
     <div class="loading-spinner"></div>
     <div class="loading-text" id="savingText">Menyimpan data...</div>
-    <div class="loading-progress">
-        <div class="loading-progress-bar"></div>
-    </div>
+    <div class="loading-progress"><div class="loading-progress-bar"></div></div>
 </div>
+
 <div id="app"></div>
 <div id="toast" class="toast"></div>
 
@@ -980,23 +511,15 @@
     // ==================== KONFIGURASI ====================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrTcV6Jt00-JRZMLml5d0YDpBEueP7DPnMmIPuaDqy0ttRVIvexUFsjRlRLoiYVjUN/exec";
     
-    const VALID_USERS = [
-        { username: "dora", password: "plenger", fullName: "Dora Plenger" },
-        { username: "petugas", password: "scan123", fullName: "Petugas" },
-        { username: "rizki", password: "scan123", fullName: "Rizki Scanner" }
-    ];
-    
     const ITEMS_PER_PAGE = 25;
-    const SESSION_TIMEOUT = 5 * 60 * 60 * 1000; // 5 jam dalam milidetik
     
-    let sessionTimer = null;
-    let currentUser = null;
+    let currentUser = { username: "petugas", fullName: "Petugas RM" }; // Login dihapus, hardcode
     let dataPasien = [];
     let filteredData = [];
     let currentPage = 1;
     let isSubmitting = false;
     let deleteTarget = null;
-    let currentFilter = 'today';
+    let currentFilter = 'today'; // Set default filter ke hari ini
     let searchQuery = '';
     let autoFillData = null;
     
@@ -1005,10 +528,8 @@
     
     // ==================== AUTO CAPITALIZE ====================
     function autoCapitalize(input) {
-        // Cegah duplicate event listener
         if (input._autoCapitalize) return;
         input._autoCapitalize = true;
-        
         input.addEventListener('input', function() {
             const start = this.selectionStart;
             const end = this.selectionEnd;
@@ -1040,18 +561,14 @@
             let date;
             if (dateString.includes('/')) {
                 const parts = dateString.split('/');
-                if (parts.length === 3) {
-                    date = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
-                }
+                if (parts.length === 3) date = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
             } else {
                 date = new Date(dateString);
             }
             if (isNaN(date.getTime())) return dateString;
             const opts = { year: 'numeric', month: 'long', day: 'numeric' };
             if (includeTime) {
-                opts.hour = '2-digit';
-                opts.minute = '2-digit';
-                opts.hour12 = false;
+                opts.hour = '2-digit'; opts.minute = '2-digit'; opts.hour12 = false;
             }
             return date.toLocaleDateString('id-ID', opts);
         } catch { return dateString; }
@@ -1062,10 +579,7 @@
         return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
     }
     
-    function getTodayDisplay() {
-        return formatDateIndonesia(getToday(), false);
-    }
-    
+    function getTodayDisplay() { return formatDateIndonesia(getToday(), false); }
     function getInitials(name) {
         if (!name) return '?';
         return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
@@ -1077,9 +591,7 @@
             let date;
             if (dateString.includes('/')) {
                 const parts = dateString.split('/');
-                if (parts.length === 3) {
-                    date = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
-                }
+                if (parts.length === 3) date = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
             } else {
                 date = new Date(dateString);
             }
@@ -1088,7 +600,6 @@
         } catch { return null; }
     }
     
-    // 🔥 FILTER BERDASARKAN TANGGAL INPUT (tglInput), BUKAN KUNJUNGAN TERAKHIR
     function isToday(dateString) {
         const date = parseDate(dateString);
         if (!date) return false;
@@ -1099,8 +610,7 @@
     }
     
     function getMonthName(month) {
-        const names = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
-                       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const names = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
         return names[month - 1] || '';
     }
     
@@ -1109,57 +619,41 @@
         return new Promise((resolve, reject) => {
             const callbackName = "jsonpCallback_" + Date.now();
             const script = document.createElement('script');
-            
             const payload = { action };
             if (record) payload.record = record;
             if (id !== null) payload.id = id;
-            
-            const params = new URLSearchParams({
-                data: JSON.stringify(payload),
-                callback: callbackName
-            });
-            
+            const params = new URLSearchParams({ data: JSON.stringify(payload), callback: callbackName });
             const url = `${APPS_SCRIPT_URL}?${params.toString()}`;
-            
             window[callbackName] = function(response) {
                 delete window[callbackName];
                 document.body.removeChild(script);
                 resolve(response);
             };
-            
             script.onerror = function() {
                 delete window[callbackName];
                 document.body.removeChild(script);
                 reject(new Error("Network error"));
             };
-            
             script.src = url;
             document.body.appendChild(script);
         });
     }
-        // ==================== LOADING ANIMATION ====================
+    
+    // ==================== LOADING ====================
     function showLoading(message = 'Memuat data...') {
-        const overlay = document.getElementById('loadingOverlay');
         document.getElementById('loadingText').textContent = message;
-        overlay.classList.add('show');
+        document.getElementById('loadingOverlay').classList.add('show');
     }
-
-    function hideLoading() {
-        document.getElementById('loadingOverlay').classList.remove('show');
-    }
-
+    function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
     function showSaving(message = 'Menyimpan data...') {
-        const overlay = document.getElementById('savingOverlay');
         document.getElementById('savingText').textContent = message;
-        overlay.classList.add('show');
+        document.getElementById('savingOverlay').classList.add('show');
     }
+    function hideSaving() { document.getElementById('savingOverlay').classList.remove('show'); }
 
-    function hideSaving() {
-        document.getElementById('savingOverlay').classList.remove('show');
-    }
     // ==================== CRUD ====================
     async function loadData() {
-        showLoading('Memuat data pasien...'); // ← TAMBAHKAN INI
+        showLoading('Memuat data pasien...');
         try {
             const callbackName = "jsonpCallback_" + Date.now();
             const script = document.createElement('script');
@@ -1185,26 +679,24 @@
                     ? response.data.filter(row => row.noRm && row.noRm.toString().trim() !== '')
                     : [];
                 applyFilter();
-                hideLoading(); // ← TAMBAHKAN INI
             } else {
                 dataPasien = [];
                 applyFilter();
-                hideLoading(); // ← TAMBAHKAN INI
             }
         } catch(err) {
             console.error("Error load:", err);
             dataPasien = [];
             applyFilter();
             showToast("❌ Gagal memuat data", true);
-            hideLoading(); // ← TAMBAHKAN INI
+        } finally {
+            hideLoading();
         }
     }
     
     async function saveData(record) {
         if (isSubmitting) return false;
         isSubmitting = true;
-        showSaving('Menyimpan data pasien...'); // ← TAMBAHKAN INI
-        
+        showSaving('Menyimpan data pasien...');
         const submitBtn = document.getElementById('submitBtn');
         if (submitBtn) {
             submitBtn.disabled = true;
@@ -1213,7 +705,6 @@
         
         try {
             const result = await apiCall("save", record);
-            
             if (result.success) {
                 showToast("✅ Data berhasil disimpan!");
                 await loadData();
@@ -1222,7 +713,6 @@
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = '➕ Simpan Data';
                 }
-                hideSaving(); // ← TAMBAHKAN INI
                 return true;
             } else {
                 showToast("❌ " + (result.error || "Gagal simpan"), true);
@@ -1231,7 +721,6 @@
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = '➕ Simpan Data';
                 }
-                hideSaving(); // ← TAMBAHKAN INI
                 return false;
             }
         } catch(err) {
@@ -1241,120 +730,52 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '➕ Simpan Data';
             }
-            hideSaving(); // ← TAMBAHKAN INI
             return false;
+        } finally {
+            hideSaving();
         }
     }
     
     async function updateData(id, record) {
-        showSaving('Mengupdate data pasien...'); // ← TAMBAHKAN INI
+        showSaving('Mengupdate data pasien...');
         try {
             const result = await apiCall("update", record, id);
-            
             if (result.success) {
                 showToast("✅ Data berhasil diupdate!");
                 await loadData();
-                hideSaving(); // ← TAMBAHKAN INI
                 return true;
             } else {
                 showToast("❌ " + (result.error || "Gagal update"), true);
-                hideSaving(); // ← TAMBAHKAN INI
                 return false;
             }
         } catch(err) {
             showToast("❌ Error: " + err.message, true);
-            hideSaving(); // ← TAMBAHKAN INI
             return false;
+        } finally {
+            hideSaving();
         }
     }
     
     async function deleteData(id) {
-        showSaving('Menghapus data pasien...'); // ← TAMBAHKAN INI
+        showSaving('Menghapus data pasien...');
         try {
             const result = await apiCall("delete", null, id);
             if (result.success) {
                 showToast("✅ Data berhasil dihapus!");
                 await loadData();
-                hideSaving(); // ← TAMBAHKAN INI
                 return true;
             } else {
                 showToast("❌ " + (result.error || "Gagal hapus"), true);
-                hideSaving(); // ← TAMBAHKAN INI
                 return false;
             }
         } catch(err) {
             showToast("❌ Error: " + err.message, true);
-            hideSaving(); // ← TAMBAHKAN INI
             return false;
+        } finally {
+            hideSaving();
         }
     }
-        // ==================== SESSION MANAGEMENT ====================
-    function saveSession(user) {
-        const sessionData = {
-            user: user,
-            timestamp: Date.now()
-        };
-        localStorage.setItem('arsip_session', JSON.stringify(sessionData));
-        currentUser = user;
-        resetSessionTimer();
-    }
-
-    function loadSession() {
-        try {
-            const sessionData = localStorage.getItem('arsip_session');
-            if (!sessionData) return null;
-            
-            const parsed = JSON.parse(sessionData);
-            const elapsed = Date.now() - parsed.timestamp;
-            
-            // Cek apakah session sudah expired (> 5 jam)
-            if (elapsed > SESSION_TIMEOUT) {
-                localStorage.removeItem('arsip_session');
-                return null;
-            }
-            
-            return parsed.user;
-        } catch {
-            return null;
-        }
-    }
-
-    function clearSession() {
-        localStorage.removeItem('arsip_session');
-        currentUser = null;
-        if (sessionTimer) {
-            clearTimeout(sessionTimer);
-            sessionTimer = null;
-        }
-    }
-
-    function resetSessionTimer() {
-        if (sessionTimer) {
-            clearTimeout(sessionTimer);
-            sessionTimer = null;
-        }
-        
-        // Set timer untuk auto logout setelah 5 jam
-        sessionTimer = setTimeout(() => {
-            clearSession();
-            showToast("⏰ Sesi telah berakhir (5 jam), silakan login kembali.", false, true);
-            renderLogin();
-        }, SESSION_TIMEOUT);
-    }
-
-    // Reset timer setiap ada aktivitas user
-    function resetSessionOnActivity() {
-        if (currentUser) {
-            // Update timestamp di localStorage
-            const sessionData = localStorage.getItem('arsip_session');
-            if (sessionData) {
-                const parsed = JSON.parse(sessionData);
-                parsed.timestamp = Date.now();
-                localStorage.setItem('arsip_session', JSON.stringify(parsed));
-            }
-            resetSessionTimer();
-        }
-    }
+    
     // ==================== AUTO-FILL ====================
     function checkAutoFill(noRm) {
         if (!noRm.trim()) {
@@ -1362,21 +783,14 @@
             document.getElementById('autoFillBadge').classList.remove('show');
             return;
         }
-        
         const matches = dataPasien.filter(item => item.noRm === noRm.trim());
         if (matches.length > 0) {
             const latest = matches[matches.length - 1];
-            autoFillData = {
-                namaPasien: latest.namaPasien || '',
-                alamat: latest.alamat || ''
-            };
-            
+            autoFillData = { namaPasien: latest.namaPasien || '', alamat: latest.alamat || '' };
             document.getElementById('autoFillBadge').classList.add('show');
             document.getElementById('autoFillBadge').textContent = `🔄 Auto-fill ${matches.length} data`;
-            
             const namaInput = document.getElementById('namaPasien');
             const alamatInput = document.getElementById('alamat');
-            
             if (namaInput.value === '' || namaInput.value === autoFillData.namaPasien) {
                 namaInput.value = autoFillData.namaPasien;
                 namaInput.style.borderColor = '#27ae60';
@@ -1406,27 +820,32 @@
             );
         }
         
-        // Apply date filter
-        const filterType = document.querySelector('input[name="filterType"]:checked');
-        if (filterType) {
-            currentFilter = filterType.value;
-        }
+        // Ambil pilihan filter dari dropdown
+        const filterEl = document.getElementById('filterPeriode');
+        currentFilter = filterEl ? filterEl.value : 'today';
         
         if (currentFilter === 'today') {
-            // 🔥 FILTER BERDASARKAN TANGGAL INPUT (tglInput)
             data = data.filter(item => isToday(item.tglInput));
-        } else if (currentFilter === 'month') {
+        } else if (currentFilter === 'Bulan') {
             const month = document.getElementById('filterMonth')?.value;
             if (month) {
                 data = data.filter(item => {
-                    // 🔥 PAKAI tglInput
                     const date = parseDate(item.tglInput);
                     if (!date) return false;
-                    const itemMonth = String(date.getMonth() + 1).padStart(2, '0');
-                    return itemMonth === month;
+                    return String(date.getMonth() + 1).padStart(2, '0') === month;
                 });
             }
-        } else if (currentFilter === 'range') {
+        } else if (currentFilter === 'Tanggal') {
+            const single = document.getElementById('filterTanggalSingle')?.value;
+            if (single) {
+                data = data.filter(item => {
+                    const date = parseDate(item.tglInput);
+                    if (!date) return false;
+                    const itemDate = date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+                    return itemDate === single;
+                });
+            }
+        } else if (currentFilter === 'Rentang Tanggal') {
             const startDate = document.getElementById('filterStart')?.value;
             const endDate = document.getElementById('filterEnd')?.value;
             if (startDate && endDate) {
@@ -1434,7 +853,6 @@
                 const end = new Date(endDate);
                 end.setHours(23, 59, 59);
                 data = data.filter(item => {
-                    // 🔥 PAKAI tglInput
                     const date = parseDate(item.tglInput);
                     if (!date) return false;
                     return date >= start && date <= end;
@@ -1448,58 +866,62 @@
         updateFilterInfo();
     }
     
+    // Toggle Filter Input (Bulan / Tanggal / Rentang)
+    function toggleFilterInputs() {
+        const periode = document.getElementById('filterPeriode').value;
+        const monthFilter = document.getElementById('monthFilter');
+        const tanggalFilter = document.getElementById('tanggalFilter');
+        const rangeFilter = document.getElementById('rangeFilter');
+        
+        // Sembunyikan semua dulu
+        monthFilter.style.display = 'none';
+        tanggalFilter.style.display = 'none';
+        rangeFilter.style.display = 'none';
+        
+        // Tampilkan sesuai pilihan
+        if (periode === 'Bulan') monthFilter.style.display = 'flex';
+        else if (periode === 'Tanggal') tanggalFilter.style.display = 'flex';
+        else if (periode === 'Rentang Tanggal') rangeFilter.style.display = 'flex';
+        
+        applyFilter();
+    }
+    
     function updateFilterInfo() {
         const info = document.getElementById('filterInfo');
         if (!info) return;
-        
         const total = filteredData.length;
         let filterText = '';
         
-        if (currentFilter === 'today') {
-            filterText = `Hari Ini (${getTodayDisplay()})`;
-        } else if (currentFilter === 'month') {
+        if (currentFilter === 'today') filterText = `Hari Ini (${getTodayDisplay()})`;
+        else if (currentFilter === 'Bulan') {
             const month = document.getElementById('filterMonth')?.value;
-            if (month) {
-                const monthName = getMonthName(parseInt(month));
-                filterText = `Bulan ${monthName}`;
-            } else {
-                filterText = 'Pilih bulan';
-            }
-        } else if (currentFilter === 'range') {
+            filterText = month ? `Bulan ${getMonthName(parseInt(month))}` : 'Pilih bulan';
+        } else if (currentFilter === 'Tanggal') {
+            const single = document.getElementById('filterTanggalSingle')?.value;
+            filterText = single ? formatDateIndonesia(single, false) : 'Pilih tanggal';
+        } else if (currentFilter === 'Rentang Tanggal') {
             const start = document.getElementById('filterStart')?.value;
             const end = document.getElementById('filterEnd')?.value;
-            if (start && end) {
-                filterText = `${formatDateIndonesia(start, false)} - ${formatDateIndonesia(end, false)}`;
-            } else {
-                filterText = 'Pilih rentang tanggal';
-            }
-        } else {
+            filterText = (start && end) ? `${formatDateIndonesia(start, false)} - ${formatDateIndonesia(end, false)}` : 'Pilih rentang tanggal';
+        } else if (currentFilter === 'all') {
             filterText = 'Semua data';
+        } else {
+            filterText = 'Hari Ini';
         }
         
-        if (searchQuery.trim()) {
-            filterText += ` | Pencarian: "${searchQuery.trim()}"`;
-        }
-        
+        if (searchQuery.trim()) filterText += ` | Pencarian: "${searchQuery.trim()}"`;
         info.textContent = `${filterText} (${total} data)`;
     }
     
     function resetFilter() {
+        document.getElementById('filterPeriode').value = 'today';
         document.getElementById('filterMonth').value = '';
+        if (document.getElementById('filterTanggalSingle')) document.getElementById('filterTanggalSingle').value = '';
         document.getElementById('filterStart').value = '';
         document.getElementById('filterEnd').value = '';
-        document.querySelector('input[name="filterType"][value="today"]').checked = true;
         document.getElementById('searchInput').value = '';
         searchQuery = '';
-        currentFilter = 'today';
-        applyFilter();
-    }
-    
-    function handleSearch(e) {
-        if (e.key === 'Enter') {
-            searchQuery = e.target.value;
-            applyFilter();
-        }
+        toggleFilterInputs();
     }
     
     function clearSearch() {
@@ -1515,9 +937,7 @@
         return filteredData.slice(start, end);
     }
     
-    function getTotalPages() {
-        return Math.ceil(filteredData.length / ITEMS_PER_PAGE);
-    }
+    function getTotalPages() { return Math.ceil(filteredData.length / ITEMS_PER_PAGE); }
     
     function goToPage(page) {
         const totalPages = getTotalPages();
@@ -1536,7 +956,6 @@
         
         const pageData = getCurrentPageData();
         const totalPages = getTotalPages();
-        
         if (total) total.textContent = filteredData.length;
         
         if (filteredData.length === 0) {
@@ -1557,7 +976,7 @@
                 <th>Nama</th>
                 <th>Diagnosa</th>
                 <th>Alamat</th>
-                <th>Kunjungan</th>
+                <th>Kunjungan Terakhir</th>
                 <th>Keterangan</th>
                 <th>Petugas</th>
                 <th>Tgl Input</th>
@@ -1610,25 +1029,18 @@
         const maxButtons = 7;
         let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
         let endPage = Math.min(totalPages, startPage + maxButtons - 1);
-        
-        if (endPage - startPage < maxButtons - 1) {
-            startPage = Math.max(1, endPage - maxButtons + 1);
-        }
-        
+        if (endPage - startPage < maxButtons - 1) startPage = Math.max(1, endPage - maxButtons + 1);
         if (startPage > 1) {
             buttons += `<button onclick="goToPage(1)">1</button>`;
             if (startPage > 2) buttons += `<button disabled>…</button>`;
         }
-        
         for (let i = startPage; i <= endPage; i++) {
             buttons += `<button onclick="goToPage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
         }
-        
         if (endPage < totalPages) {
             if (endPage < totalPages - 1) buttons += `<button disabled>…</button>`;
             buttons += `<button onclick="goToPage(${totalPages})">${totalPages}</button>`;
         }
-        
         return buttons;
     }
     
@@ -1652,7 +1064,6 @@
     function openEditModal(id) {
         const item = dataPasien.find(d => d.id === id);
         if (!item) return;
-        
         document.getElementById('editId').value = item.id;
         document.getElementById('editNoRm').value = item.noRm || '';
         document.getElementById('editNama').value = item.namaPasien || '';
@@ -1660,17 +1071,11 @@
         document.getElementById('editAlamat').value = item.alamat || '';
         document.getElementById('editKunjungan').value = item.kunjunganTerakhir || '';
         document.getElementById('editKeterangan').value = item.keterangan || '';
-        
         document.getElementById('editModal').classList.add('show');
-        // 🔥 AUTO CAPITALIZE UNTUK MODAL EDIT
-        setTimeout(() => {
-            applyAutoCapitalize();
-        }, 200);
+        setTimeout(() => { applyAutoCapitalize(); }, 200);
     }
     
-    function closeEditModal() {
-        document.getElementById('editModal').classList.remove('show');
-    }
+    function closeEditModal() { document.getElementById('editModal').classList.remove('show'); }
     
     function openDeleteModal(id) {
         const item = dataPasien.find(d => d.id === id);
@@ -1723,156 +1128,59 @@
         const success = await updateData(id, data);
         if (success) closeEditModal();
     }
-            // ==================== EXPORT EXCEL ====================
-        function exportExcel() {
-            if (filteredData.length === 0) {
-                showToast("⚠️ Tidak ada data untuk diexport!", true);
-                return;
-            }
-            
-            // Siapkan data untuk SheetJS
-            const excelData = [];
-            
-            // Header
-            excelData.push(['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 
-                            'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']);
-            
-            // Data
-            filteredData.forEach((item, index) => {
-                excelData.push([
-                    index + 1,
-                    item.noRm || '',
-                    item.namaPasien || '',
-                    item.diagnosaAkhir || '',
-                    item.alamat || '',
-                    item.kunjunganTerakhir || '',
-                    item.keterangan || '',
-                    item.petugasScan || '',
-                    item.tglInput || ''
-                ]);
-            });
-            
-            // Buat workbook
-            const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet(excelData);
-            
-            // Atur lebar kolom
-            ws['!cols'] = [
-                { wch: 6 },   // No
-                { wch: 12 },  // No RM
-                { wch: 20 },  // Nama Pasien
-                { wch: 25 },  // Diagnosa Akhir
-                { wch: 30 },  // Alamat
-                { wch: 18 },  // Kunjungan Terakhir
-                { wch: 20 },  // Keterangan
-                { wch: 16 },  // Petugas Scan
-                { wch: 22 }   // Tanggal Input
-            ];
-            
-            XLSX.utils.book_append_sheet(wb, ws, "Data Pasien");
-            
-            // Buat filename berdasarkan filter
-            let filename = 'Data_Pasien';
-            const filterType = document.querySelector('input[name="filterType"]:checked');
-            if (filterType) {
-                switch(filterType.value) {
-                    case 'today':
-                        filename = `Data_Pasien_Hari_Ini_${getToday()}`;
-                        break;
-                    case 'month':
-                        const month = document.getElementById('filterMonth')?.value;
-                        if (month) {
-                            const monthName = getMonthName(parseInt(month));
-                            filename = `Data_Pasien_Bulan_${monthName}_${new Date().getFullYear()}`;
-                        }
-                        break;
-                    case 'range':
-                        const start = document.getElementById('filterStart')?.value;
-                        const end = document.getElementById('filterEnd')?.value;
-                        if (start && end) {
-                            filename = `Data_Pasien_${start}_sampai_${end}`;
-                        }
-                        break;
-                    default:
-                        filename = `Data_Pasien_Semua_${getToday()}`;
-                }
-            }
-            
-            if (searchQuery.trim()) {
-                filename += `_cari_${searchQuery.trim()}`;
-            }
-            
-            // Download file .xlsx
-            XLSX.writeFile(wb, `${filename}.xlsx`);
-            
-            showToast(`✅ Berhasil export ${filteredData.length} data ke Excel!`);
-        }
-
-        // ==================== EXPORT ALL DATA ====================
-        function exportAllData() {
-            if (dataPasien.length === 0) {
-                showToast("⚠️ Tidak ada data untuk diexport!", true);
-                return;
-            }
-            
-            // Siapkan data untuk SheetJS
-            const excelData = [];
-            
-            // Header
-            excelData.push(['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 
-                            'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']);
-            
-            // Data (semua data, tanpa filter)
-            dataPasien.forEach((item, index) => {
-                excelData.push([
-                    index + 1,
-                    item.noRm || '',
-                    item.namaPasien || '',
-                    item.diagnosaAkhir || '',
-                    item.alamat || '',
-                    item.kunjunganTerakhir || '',
-                    item.keterangan || '',
-                    item.petugasScan || '',
-                    item.tglInput || ''
-                ]);
-            });
-            
-            // Buat workbook
-            const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet(excelData);
-            
-            // Atur lebar kolom
-            ws['!cols'] = [
-                { wch: 6 },   // No
-                { wch: 12 },  // No RM
-                { wch: 20 },  // Nama Pasien
-                { wch: 25 },  // Diagnosa Akhir
-                { wch: 30 },  // Alamat
-                { wch: 18 },  // Kunjungan Terakhir
-                { wch: 20 },  // Keterangan
-                { wch: 16 },  // Petugas Scan
-                { wch: 22 }   // Tanggal Input
-            ];
-            
-            XLSX.utils.book_append_sheet(wb, ws, "Data Pasien");
-            
-            // Download file
-            const filename = `Data_Pasien_Semua_${getToday()}`;
-            XLSX.writeFile(wb, `${filename}.xlsx`);
-            
-            showToast(`✅ Berhasil export ${dataPasien.length} data ke Excel!`);
-        }
-        // ==================== RENDER APP ====================
-    function render() {
-        const savedUser = loadSession();
-        if (savedUser) {
-            currentUser = savedUser;
-            resetSessionTimer();
-        } else if (!currentUser) {
-            renderLogin();
+    
+    // ==================== EXPORT EXCEL ====================
+    function exportExcel() {
+        if (filteredData.length === 0) {
+            showToast("⚠️ Tidak ada data untuk diexport!", true);
             return;
         }
+        const excelData = [];
+        excelData.push(['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 
+                        'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']);
+        filteredData.forEach((item, index) => {
+            excelData.push([
+                index + 1, item.noRm || '', item.namaPasien || '', item.diagnosaAkhir || '',
+                item.alamat || '', item.kunjunganTerakhir || '', item.keterangan || '',
+                item.petugasScan || '', item.tglInput || ''
+            ]);
+        });
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(excelData);
+        ws['!cols'] = [{ wch: 6 }, { wch: 12 }, { wch: 20 }, { wch: 25 }, { wch: 30 }, { wch: 18 }, { wch: 20 }, { wch: 16 }, { wch: 22 }];
+        XLSX.utils.book_append_sheet(wb, ws, "Data Pasien");
         
+        let filename = `Data_Pasien_${currentFilter}_${getToday()}`;
+        if (searchQuery.trim()) filename += `_cari_${searchQuery.trim()}`;
+        XLSX.writeFile(wb, `${filename}.xlsx`);
+        showToast(`✅ Berhasil export ${filteredData.length} data ke Excel!`);
+    }
+
+    function exportAllData() {
+        if (dataPasien.length === 0) {
+            showToast("⚠️ Tidak ada data untuk diexport!", true);
+            return;
+        }
+        const excelData = [];
+        excelData.push(['No', 'No RM', 'Nama Pasien', 'Diagnosa Akhir', 'Alamat', 
+                        'Kunjungan Terakhir', 'Keterangan', 'Petugas Scan', 'Tanggal Input']);
+        dataPasien.forEach((item, index) => {
+            excelData.push([
+                index + 1, item.noRm || '', item.namaPasien || '', item.diagnosaAkhir || '',
+                item.alamat || '', item.kunjunganTerakhir || '', item.keterangan || '',
+                item.petugasScan || '', item.tglInput || ''
+            ]);
+        });
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(excelData);
+        ws['!cols'] = [{ wch: 6 }, { wch: 12 }, { wch: 20 }, { wch: 25 }, { wch: 30 }, { wch: 18 }, { wch: 20 }, { wch: 16 }, { wch: 22 }];
+        XLSX.utils.book_append_sheet(wb, ws, "Data Pasien");
+        XLSX.writeFile(wb, `Data_Pasien_Semua_${getToday()}.xlsx`);
+        showToast(`✅ Berhasil export ${dataPasien.length} data ke Excel!`);
+    }
+    
+    // ==================== RENDER APP ====================
+    function render() {
         app.innerHTML = `
             <div class="container">
                 <!-- Form Card -->
@@ -1886,8 +1194,7 @@
                         <div class="user-info">
                             <div class="avatar">${getInitials(currentUser.fullName)}</div>
                             <span class="name">${currentUser.fullName}</span>
-                            <a href="dashboard_retensi.html" class="btn-dashboard" style="background:var(--gray-200);border:none;padding:6px 18px;border-radius:40px;cursor:pointer;font-weight:600;font-size:0.8rem;color:var(--gray-600);text-decoration:none;transition:var(--transition);">📊 Dashboard</a>
-                            <button class="logout-btn" onclick="logout()">Keluar</button>
+                            <a href="dashboard_retensi.html" class="btn-dashboard">📊 Dashboard</a>
                         </div>
                     </div>
                    
@@ -1937,7 +1244,7 @@
                         </div>
                     </div>
                     
-                    <!-- Filter Section -->
+                    <!-- Filter Section (Model Dropdown) -->
                     <div class="filter-section">
                         <div class="filter-group" style="flex:2;">
                             <label>Cari (No RM / Nama)</label>
@@ -1946,23 +1253,18 @@
                                 <button class="btn-filter btn-filter-outline" onclick="clearSearch()">✕</button>
                             </div>
                         </div>
-                        <div class="filter-group">
-                            <label>Filter</label>
-                            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-                                <label style="font-weight:400;font-size:0.85rem;display:flex;align-items:center;gap:5px;cursor:pointer;">
-                                    <input type="radio" name="filterType" value="today" checked onchange="applyFilter()"> Hari Ini
-                                </label>
-                                <label style="font-weight:400;font-size:0.85rem;display:flex;align-items:center;gap:5px;cursor:pointer;">
-                                    <input type="radio" name="filterType" value="month" onchange="applyFilter()"> Bulan
-                                </label>
-                                <label style="font-weight:400;font-size:0.85rem;display:flex;align-items:center;gap:5px;cursor:pointer;">
-                                    <input type="radio" name="filterType" value="range" onchange="applyFilter()"> Rentang
-                                </label>
-                                <label style="font-weight:400;font-size:0.85rem;display:flex;align-items:center;gap:5px;cursor:pointer;">
-                                    <input type="radio" name="filterType" value="all" onchange="applyFilter()"> Semua
-                                </label>
-                            </div>
+                        
+                        <div class="filter-group" style="min-width:160px;">
+                            <label>Periode Tanggal</label>
+                            <select id="filterPeriode" onchange="toggleFilterInputs()" style="padding:8px 12px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-size:0.9rem;">
+                                <option value="today">Hari Ini</option>
+                                <option value="Bulan">Bulan</option>
+                                <option value="Tanggal">Tanggal</option>
+                                <option value="Rentang Tanggal">Rentang Tanggal</option>
+                                <option value="all">Semua Data</option>
+                            </select>
                         </div>
+
                         <div class="filter-group" id="monthFilter" style="display:none;min-width:120px;">
                             <label>Pilih Bulan</label>
                             <select id="filterMonth" onchange="applyFilter()">
@@ -1981,6 +1283,12 @@
                                 <option value="12">Desember</option>
                             </select>
                         </div>
+
+                        <div class="filter-group" id="tanggalFilter" style="display:none;min-width:150px;">
+                            <label>Pilih Tanggal</label>
+                            <input type="date" id="filterTanggalSingle" onchange="applyFilter()">
+                        </div>
+
                         <div class="filter-group" id="rangeFilter" style="display:none;min-width:200px;">
                             <label>Rentang Tanggal</label>
                             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
@@ -1989,9 +1297,10 @@
                                 <input type="date" id="filterEnd" onchange="applyFilter()" style="flex:1;min-width:100px;">
                             </div>
                         </div>
+
                         <div class="filter-actions">
                             <button class="btn-filter btn-filter-outline" onclick="resetFilter()">↺ Reset</button>
-                            <button class="btn-filter btn-filter-success" onclick="exportExcel()" style="background:#27ae60;color:white;">📊 Export Excel</button>
+                            <button class="btn-filter btn-filter-success" onclick="exportExcel()">📊 Export Excel</button>
                             <button class="btn-filter btn-filter-outline" onclick="exportAllData()" style="border-color:var(--primary);color:var(--primary);">📊 Export Semua</button>
                         </div>
                     </div>
@@ -2003,41 +1312,19 @@
             </div>
         `;
         
-        // Filter toggle
-        document.querySelectorAll('input[name="filterType"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                const monthFilter = document.getElementById('monthFilter');
-                const rangeFilter = document.getElementById('rangeFilter');
-                if (this.value === 'month') {
-                    monthFilter.style.display = 'flex';
-                    rangeFilter.style.display = 'none';
-                } else if (this.value === 'range') {
-                    monthFilter.style.display = 'none';
-                    rangeFilter.style.display = 'flex';
-                } else {
-                    monthFilter.style.display = 'none';
-                    rangeFilter.style.display = 'none';
-                }
-                applyFilter();
-            });
-        });
-        
         // ========== AUTO-FILL LOGIC ==========
         const noRmInput = document.getElementById('noRm');
         const duplicateWarning = document.getElementById('duplicateWarning');
         
         noRmInput.addEventListener('input', function() {
             const value = this.value.trim();
-            
             const exists = dataPasien.some(item => item.noRm === value);
             if (value && exists) {
                 duplicateWarning.classList.add('show');
-                duplicateWarning.textContent = 'ℹ️ No RM ini sudah pernah diinput ' + 
-                    dataPasien.filter(item => item.noRm === value).length + ' kali';
+                duplicateWarning.textContent = 'ℹ️ No RM ini sudah pernah diinput ' + dataPasien.filter(item => item.noRm === value).length + ' kali';
             } else {
                 duplicateWarning.classList.remove('show');
             }
-            
             checkAutoFill(value);
         });
         
@@ -2046,34 +1333,18 @@
         });
         
         // ========== ENTER NAVIGATION ==========
-        const formInputs = [
-            'noRm',
-            'namaPasien',
-            'diagnosa',
-            'alamat',
-            'kunjungan',
-            'keterangan'
-        ];
-        
+        const formInputs = ['noRm','namaPasien','diagnosa','alamat','kunjungan','keterangan'];
         formInputs.forEach((id, index) => {
             const input = document.getElementById(id);
             if (!input) return;
-            
             input.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
-                    
-                    if (this.tagName === 'TEXTAREA') {
-                        return;
-                    }
-                    
+                    if (this.tagName === 'TEXTAREA') return;
                     const nextIndex = index + 1;
                     if (nextIndex < formInputs.length) {
                         const nextInput = document.getElementById(formInputs[nextIndex]);
-                        if (nextInput) {
-                            nextInput.focus();
-                            nextInput.select();
-                        }
+                        if (nextInput) { nextInput.focus(); nextInput.select(); }
                     } else {
                         document.getElementById('formPasien').dispatchEvent(new Event('submit'));
                     }
@@ -2082,53 +1353,37 @@
         });
         
         document.getElementById('alamat').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && e.shiftKey) {
-                return;
-            }
+            if (e.key === 'Enter' && e.shiftKey) return;
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
                 const nextInput = document.getElementById('kunjungan');
-                if (nextInput) {
-                    nextInput.focus();
-                    nextInput.select();
-                }
+                if (nextInput) { nextInput.focus(); nextInput.select(); }
             }
         });
 
-        // ========== RESET SESSION ON ACTIVITY ==========
-        const activityEvents = ['click', 'keydown', 'scroll', 'mousemove', 'touchstart'];
-        activityEvents.forEach(eventType => {
-            document.addEventListener(eventType, resetSessionOnActivity);
-        });
-        
         // ========== SUBMIT ==========
         document.getElementById('formPasien').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (isSubmitting) return;
-            
             const noRm = document.getElementById('noRm').value.trim();
             const namaPasien = document.getElementById('namaPasien').value.trim();
             const diagnosa = document.getElementById('diagnosa').value.trim();
             const alamat = document.getElementById('alamat').value.trim();
             const kunjungan = document.getElementById('kunjungan').value.trim();
             const keterangan = document.getElementById('keterangan').value.trim();
-            
             if (!noRm || !namaPasien || !diagnosa || !kunjungan) {
                 showToast("⚠️ Lengkapi field bertanda *", true);
                 return;
             }
-            
             const existingData = dataPasien.filter(item => item.noRm === noRm);
             if (existingData.length > 0) {
                 showToast(`ℹ️ Pasien ini sudah memiliki ${existingData.length} data kunjungan sebelumnya. Data baru akan ditambahkan.`, false, true);
             }
-            
             const data = {
                 noRm, namaPasien, diagnosaAkhir: diagnosa,
                 alamat, kunjunganTerakhir: kunjungan,
                 keterangan, petugasScan: currentUser.fullName
             };
-            
             const success = await saveData(data);
             if (success) {
                 document.getElementById('formPasien').reset();
@@ -2139,75 +1394,13 @@
             }
         });
         
-        // ========== AUTO CAPITALIZE ==========
-        setTimeout(() => {
-            applyAutoCapitalize();
-        }, 200);
-        
+        setTimeout(() => { applyAutoCapitalize(); }, 200);
         document.getElementById('noRm').focus();
+        
+        // Tampilkan filter awal (Hari Ini)
+        toggleFilterInputs();
+        
         loadData();
-    }
-    
-    // ==================== LOGIN ====================
-    function renderLogin() {
-        clearSession();
-        app.innerHTML = `
-            <div class="login-wrapper">
-                <div class="login-box">
-                    <div class="logo">
-                        <div class="icon">🏥</div>
-                        <h2>Arsip Pasien Inaktif</h2>
-                        <p>Silakan login untuk melanjutkan</p>
-                    </div>
-                    <form id="loginForm">
-                        <div class="form-group">
-                            <label>Username</label>
-                            <input type="text" class="form-control" id="username" placeholder="Masukkan username" autofocus>
-                        </div>
-                        <div class="form-group">
-                            <label>Password</label>
-                            <input type="password" class="form-control" id="password" placeholder="Masukkan password">
-                        </div>
-                        <button type="submit" class="btn btn-primary">🔐 Login</button>
-                        <div class="login-error" id="loginError"></div>
-                    </form>
-                </div>
-            </div>
-        `;
-        
-        const usernameInput = document.getElementById('username');
-        const passwordInput = document.getElementById('password');
-        const loginForm = document.getElementById('loginForm');
-        const loginError = document.getElementById('loginError');
-        
-        usernameInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') { e.preventDefault(); passwordInput.focus(); }
-        });
-        passwordInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') { e.preventDefault(); loginForm.dispatchEvent(new Event('submit')); }
-        });
-        
-                loginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const username = usernameInput.value.trim();
-            const password = passwordInput.value.trim();
-            const user = VALID_USERS.find(u => u.username === username && u.password === password);
-            
-            if (user) {
-                saveSession(user); // ← PAKAI INI
-                loginError.textContent = '';
-                render();
-            } else {
-                loginError.textContent = '❌ Username atau password salah!';
-                passwordInput.value = '';
-                passwordInput.focus();
-            }
-        });
-    }
-    
-    function logout() {
-        clearSession();
-        renderLogin();
     }
     
     // ========== CLOSE MODALS ON OVERLAY CLICK ==========
@@ -2220,20 +1413,8 @@
         });
     });
     
-        // ========== START ==========
-    if (APPS_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbyrTcV6Jt00-JRZMLml5d0YDpBEueP7DPnMmIPuaDqy0ttRVIvexUFsjRlRLoiYVjUN/exec") {
-        console.warn("⚠️ APPS_SCRIPT_URL belum diisi! Ganti dengan URL Apps Script kamu.");
-    }
-    
-    // Cek session sebelum render login
-    const savedUser = loadSession();
-    if (savedUser) {
-        currentUser = savedUser;
-        resetSessionTimer();
-        render(); // ← LANGSUNG RENDER KALAU ADA SESSION
-    } else {
-        renderLogin(); // ← TAMPILKAN LOGIN KALAU TIDAK ADA SESSION
-    }
+    // ========== START ==========
+    render();
 </script>
 </body>
 </html>
